@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// Pictures are in public/lore/ and drawn by scripts/build-lore.mjs.
+// To use a different picture, change its src here (4:3, such as 1200 x 900, fits best) and update the alt text.
+const chapters = [
+  {
+    label: "Last year",
+    title: "Operation Golden Sword",
+    parts: [
+      {
+        src: "/lore/landing.webp",
+        alt: "A longship with a red sail nears a cliff coast with a watchtower, more ships and two airships behind it",
+        text: [
+          "The Kingdom of Amn was built on coin. Its merchant houses bought fleets, courts and crowns, and for centuries that was defence enough. Then High Forgemaster Tharûm Blackmantle marched up from the Underdark at the head of the Iron Conclave, a host of grey dwarves, called duergar, and the orc war-clans sworn to them. Athkatla, the City of Coin, was put in chains. Blackmantle's legions closed every road into the kingdom, and along the shore he raised the Amnian Wall: league upon league of iron, stone and watch fires, facing the only approach he had left open.",
+          "Across the water, in the haunted port of Velen, a fleet gathered to test it. Sellswords slept in the streets beside knights and hedge wizards. A storm off the Sea of Swords held the ships at anchor while priests of Tempus walked the docks, giving last rites to the living. When the wind finally dropped, the captains judged they had one night before it rose again. Horns sounded across the harbour, signal fires answered from the cliffs, and Operation Golden Sword put to sea.",
+        ],
+      },
+      {
+        src: "/lore/bridge.webp",
+        alt: "Duergar stand guard on a stone bridge with red runes on its piers while an airship meets a wyvern overhead",
+        text: [
+          "The first blow fell in darkness, far behind the wall. The company called Bête noire stepped through a portal into a ruined watchtower held by the resistance, and set out for Pegasus Bridge. It was the only crossing on the Orn River that could bear siege engines, and duergar sappers had already set its piers with powder and explosive runes. Overhead, the Storm Riders drove their airships into the wyvern flights, so that the fleet might reach the shore beneath an open sky.",
+          "At first light the ramps came down. The Iron Wolves waded ashore at Juno Beach into a storm of bolts and fire, and paid for every yard of sand. On Gold Beach the Stone Breakers landed catapults and ballistae in the surf, then hauled them up the bluffs by winch, by spell and by bare hands. Many who had shared a cup in Velen never left the tideline. But the wall was breached, the runes on the bridge were silenced, and the four companies met at last on the banks of the Orn.",
+        ],
+      },
+      {
+        src: "/lore/cathedral.webp",
+        alt: "A cathedral with four red stars breaking away from its roof",
+        text: [
+          "Beyond the river stood Sainte-Mère-Église, a cathedral turned fortress. From beneath its great rose window the Conclave Warmagus bound Blackmantle's armies together, sending his commands across Amn by arcane relay. While that voice held, every legion in the kingdom could be turned upon the invaders. The engines were drawn up in the churchyard, the doors were broken, and the companies went in over the rubble.",
+          "Cornered before the altar, the Warmagus tore his own mind asunder. Four aspects rose where one had stood, Control, Destruction, Deception and Dominion, and each company faced one alone. They fell one after another. With the last of them the relays went dark, the beacons guttered out, and across the kingdom whole armies stood waiting for orders that would never come.",
+        ],
+      },
+      {
+        src: "/lore/athkatla.webp",
+        alt: "The hill city of Athkatla, with a red dome at its summit and ships in the harbour",
+        text: [
+          "The march on Athkatla met little that could still be called an army. The gates were opened from within, the chains were struck off in the market squares, and the bells rang until morning. In the command hall the victors found cold forges, bare map tables and an empty chair. Blackmantle had read the outcome of the war before his own captains did, and had gone below with the best of his duergar. He left only his spies, wearing the faces of clerks, guards and merchants, and no one could say how many.",
+        ],
+      },
+    ],
+  },
+  {
+    label: "One year later",
+    title: "The road to Esmelwatch",
+    parts: [
+      {
+        src: "/lore/farms.webp",
+        alt: "A farmhouse in flames beside a fence and empty fields",
+        text: [
+          "For a year the kingdom mended. Caravans returned to the lake road, the guildhalls reopened their ledgers, and the names of the four companies passed into tavern song. Then the harvest burned. From the farmsteads between Athkatla and Lake Esmel came word of grey-skinned raiders who struck at dusk and were gone by moonrise, leaving granaries in ashes and wells fouled behind them.",
+          "Every report that reached the ruling council told the same tale: a few warbands, stragglers from a broken host, too small to trouble an army and too swift for the city watch. The councillors had long since ceased to trust the voices in their own halls. So they sent riders to the only swords in Amn whose loyalty had been proven, and the heroes of the cathedral were called to arms once more.",
+        ],
+      },
+      {
+        src: "/lore/plains.webp",
+        alt: "Four adventurers on a hill, facing an army with siege towers under a red sun",
+        text: [
+          "The reports were forgeries, each one written by Blackmantle's own agents. In the deep places beneath the mountains he had spent the year relighting his forges, binding fire elementals into new engines of war, and studying his defeat. A handful of adventurers had cost him a kingdom. Before he took it back, he meant to draw them out from behind the walls of Athkatla and bury them.",
+          "So the companies will ride out along the lake road to hunt raiders, and come over the last rise to find the plain black with soldiers. Thousands stand beneath the banners of the Iron Conclave, rank behind rank, with siege towers rolling at their backs. The way home is already closing.",
+        ],
+      },
+      {
+        src: "/lore/esmelwatch.webp",
+        alt: "The fortress of Esmelwatch, with a mountain pass on the left, a long wall, and a tall keep on the right. An army gathers below.",
+        text: [
+          "One refuge lies within reach. Esmelwatch was raised in an older age to guard the lake road, its long wall and high keep set hard against the mountains, with a single narrow pass at its western flank. Its garrison has dwindled to a few old soldiers, and moss has grown over the murder holes. Yet the stone is sound, and the gate still closes.",
+          "Should Esmelwatch fall, nothing stands between Blackmantle and Athkatla. The horns are sounding on the plain, the torches are drawing near, and there are four places where the line must hold. The bards have not yet written how this one ends. That will be settled by those who stand upon the wall.",
+        ],
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="The Lore"
+  description="What happened in Amn last year, and why the adventurers are riding out again. The story behind The Siege of Esmelwatch."
+>
+  <PageHeader
+    title="The story so far"
+    intro="What happened in Amn last year, and why the adventurers are being called back."
+  />
+
+  <div class="container-custom">
+    <img src="/photos/athkatla.webp" alt="Illustration of the city of Athkatla on its hill, seen from the sea" width="1400" height="700" class="photo w-full aspect-[16/9] md:aspect-[5/2] object-cover" />
+  </div>
+
+  {chapters.map((chapter, c) => (
+    <section class:list={["py-16 md:py-20", c % 2 === 1 && "bg-dnd-bg-secondary"]}>
+      <div class="container-custom">
+        <p class="text-lg text-dnd-text-muted mb-1">{chapter.label}</p>
+        <h2 class="mb-10 md:mb-12">{chapter.title}</h2>
+        <div class="space-y-14 lg:space-y-20">
+          {chapter.parts.map((part, i) => (
+            <div class="grid lg:grid-cols-2 gap-7 lg:gap-16 items-center">
+              <img
+                src={part.src}
+                alt={`Illustration: ${part.alt}`}
+                width="1200"
+                height="900"
+                loading="lazy"
+                class:list={["photo w-full aspect-[4/3] object-cover", i % 2 === 0 && "lg:order-last"]}
+              />
+              <div class="space-y-5 text-lg leading-relaxed">
+                {part.text.map((paragraph, n) => (
+                  <p class:list={[i === 0 && n === 0 && "first-letter:font-display first-letter:text-6xl first-letter:text-dnd-primary first-letter:float-left first-letter:mr-1.5 first-letter:mt-1 first-letter:leading-[0.8]"]}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="py-16">
+    <div class="container-custom">
+      <div>
+        <h2 class="mb-5">Where to go next</h2>
+        <ul class="space-y-3 text-lg">
+          <li><a href="/story" class="link">How the siege plays out in three acts</a></li>
+          <li><a href="/enemies" class="link">Meet Blackmantle and his army</a></li>
+          <li><a href="/golden-sword" class="link">Read Part One in full</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

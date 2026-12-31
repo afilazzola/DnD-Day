@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TheaterPage from "../../../components/golden-sword/TheaterPage.astro";
+import data from "../../../data/golden-sword.json";
+
+export function getStaticPaths() {
+  return data.theaters.map((theater) => ({
+    params: { id: theater.id },
+    props: { theater },
+  }));
+}
+
+const { theater } = Astro.props;
+---
+
+<BaseLayout title={theater.name} description={theater.description} archive>
+  <TheaterPage theater={theater} />
+</BaseLayout>

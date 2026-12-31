@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
+<BaseLayout archive
   title="Mission Briefing"
   description="Operation Golden Sword - Official Mission Briefing and Battle Plans"
 >
@@ -63,7 +63,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <p>
                 <strong class="text-dnd-text">Enemy Commander:</strong>
                 <a
-                  href="/enemies"
+                  href="/golden-sword/enemies"
                   class="text-dnd-secondary hover:text-dnd-primary transition-colors"
                   >High Forgemaster Tharûm Blackmantle</a
                 >
@@ -110,7 +110,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <!-- Juno Beach -->
           <div class="card border-l-4 border-theater-assault">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-2xl">⚔️</span>
               <h3 class="font-display text-dnd-text text-xl">Juno Beach</h3>
             </div>
             <p class="text-dnd-primary text-sm font-semibold mb-2">
@@ -125,7 +124,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <!-- Gold Beach -->
           <div class="card border-l-4 border-theater-siege">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-2xl">☄️</span>
               <h3 class="font-display text-dnd-text text-xl">Gold Beach</h3>
             </div>
             <p class="text-dnd-primary text-sm font-semibold mb-2">
@@ -140,7 +138,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <!-- Watch Tower -->
           <div class="card border-l-4 border-theater-portals">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-2xl">🌀</span>
               <h3 class="font-display text-dnd-text text-xl">Watch Tower</h3>
             </div>
             <p class="text-dnd-primary text-sm font-semibold mb-2">
@@ -157,7 +154,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <!-- Air Space -->
           <div class="card border-l-4 border-theater-air">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-2xl">🐦‍🔥</span>
               <h3 class="font-display text-dnd-text text-xl">
                 Contested Airspace
               </h3>
@@ -462,8 +458,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div
           class="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a href="/signup" class="btn btn-primary">Enlist Now</a>
-          <a href="/theaters" class="btn btn-secondary">View Theaters</a>
+          <a href="/" class="btn btn-primary">See Part Two</a>
+          <a href="/golden-sword/theaters" class="btn btn-secondary">View Theaters</a>
         </div>
       </div>
     </div>

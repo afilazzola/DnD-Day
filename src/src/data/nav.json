@@ -1,0 +1,29 @@
+[
+  {
+    "title": "The Event",
+    "links": [
+      ["/event", "Event details"],
+      ["/players", "For players"],
+      ["/custom-terrain", "The terrain"],
+      ["/gallery", "Gallery"]
+    ]
+  },
+  {
+    "title": "The Story",
+    "links": [
+      ["/lore", "The story so far"],
+      ["/story", "The siege"],
+      ["/theaters", "The four theaters"],
+      ["/enemies", "The enemy"],
+      ["/golden-sword", "Part One"]
+    ]
+  },
+  {
+    "title": "The Crew",
+    "links": [
+      ["/crew", "Who we are"],
+      ["/dm-prep", "For Dungeon Masters"],
+      ["/contact", "Contact"]
+    ]
+  }
+]

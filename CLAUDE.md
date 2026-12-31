@@ -20,20 +20,26 @@ npm run preview  # Preview built site locally
 **Project Layout:**
 - `src/` - Application root containing package.json and Astro config
 - `src/src/pages/` - File-based routing (`.astro` files become routes automatically)
-- `src/src/components/` - Reusable Astro components (Header, Footer, Hero, TheaterCard, TheaterPage)
+- `src/src/pages/golden-sword/` - Part One (June 2026). Call it "Part One" on the site, not "archive". Keep the text as is; pages pass `archive` to BaseLayout
+- `src/src/components/` - Reusable Astro components; `components/golden-sword/` is only for the archive
 - `src/src/layouts/` - BaseLayout wraps all pages
-- `src/src/data/theaters.json` - Campaign theater data (objectives, effects, interdependencies)
-- `src/src/styles/global.css` - Tailwind directives and custom component classes
+- `src/src/data/event.json` - Event name, date, price, venue and what's included. Change these here, not in pages
+- `src/src/data/nav.json` - Page groups used by the menu dropdowns and the footer
+- `src/src/data/theaters.json` - Acts and theaters for Part Two (`golden-sword.json` is Part One)
+- `src/src/styles/global.css` - Stone texture, Tailwind directives and shared classes
+- `src/scripts/build-photos.mjs` - Regenerates `public/photos/`, gallery thumbnails, illustrations, transparent logo and share image (`node scripts/build-photos.mjs`)
+- `src/scripts/build-lore.mjs` - Draws the ink-on-parchment pictures for `/lore` in `public/lore/` (needs Chrome; pass scene names to redraw only those)
+- `src/scripts/build-maps.mjs` - Draws the two story maps in `public/maps/` (needs Chrome; edit labels and positions in the script)
 
-**Routing:** File structure maps to URLs (e.g., `pages/theaters/beach-assault.astro` → `/theaters/beach-assault`)
+**Routing:** File structure maps to URLs (e.g., `pages/theaters/[id].astro` → `/theaters/the-wall`). Old URLs are redirected in `astro.config.mjs`.
 
 ## Tailwind Theme
 
-Custom D&D color palette defined in `src/tailwind.config.mjs`:
-- `dnd-bg`, `dnd-bg-secondary` - Dark backgrounds
-- `dnd-primary` - Gold accent (#c9a227)
-- `dnd-secondary` - Dark red (#8b0000)
-- `theater-assault`, `theater-siege`, `theater-portals`, `theater-air` - Theater-specific colors
+Weathered slate palette defined in `src/tailwind.config.mjs`:
+- `dnd-bg`, `dnd-bg-secondary` - Slate backgrounds
+- `dnd-primary` - Gold accent
+- `dnd-secondary` - Soft red, readable as text on slate
+- `theater-pass`, `theater-wall`, `theater-east`, `theater-west` - Theater colors (the other `theater-*` colors belong to the archive)
 
 Custom fonts: Cinzel (headings), Source Sans Pro (body)
 
@@ -45,4 +51,11 @@ AWS Amplify auto-deploys from main branch. Config in `amplify.yml`:
 
 ## Campaign Context
 
-This is an event site for "Operation Golden Sword" - a multi-table D&D campaign with 4 theaters of war (Beach Assault, Siege Train, Portals & Bridges, Air Battle). Campaign lore in `enemies-guide.md` and `story-outline.md`.
+Legendary DnD runs multi-table D&D events. The current event is "The Siege of Esmelwatch" (Part Two), a 3-act fortress defence with 4 theaters: Mountain Pass, The Wall, East Keep and West Keep. Lore is in `siege-of-esmelwatch.md`. Part One, "Operation Golden Sword", is in `story-outline.md` and `enemies-guide.md`.
+
+## Content Style
+
+- Plain language for people new to D&D. No emoji. Avoid AI-sounding copy. The exception is `/lore`, which is written as a traditional fantasy chronicle.
+- Prefer real event photos. The only AI art outside the archive is the hero banner, the Athkatla city view and the enemy portraits. Several terrain pictures in `public/images/` are AI-edited, so keep them in the archive.
+- The live domain is https://legendarydnd.ca. The fortress is 14' long and 4' wide.
+- No Tolkien names or phrases (Hornburg, Helm's Deep, Deeping Wall).

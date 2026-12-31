@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: "amn" | "esmelwatch";
+}
+
+const maps = {
+  amn: "Map of western Amn. Athkatla is on the coast, Lake Esmel is inland to the east, and Esmelwatch stands between them against the Cloud Peaks. Blackmantle's army waits south of the lake road.",
+  esmelwatch: "Plan of Esmelwatch. From left to right: the Mountain Pass with tunnels behind it, the Wall with a courtyard behind it, then West Keep and East Keep on either side of the main gate, each with inner halls. Blackmantle's army attacks from the plain to the south.",
+};
+const { name } = Astro.props;
+---
+
+<!-- Drawn by scripts/build-maps.mjs -->
+<a href={`/maps/${name}.webp`} class="block">
+  <img src={`/maps/${name}.webp`} alt={maps[name]} width="1800" height="1350" loading="lazy" class="photo" />
+  {name === "esmelwatch" && (
+    <span class="block mt-3 text-dnd-text-muted">Solid labels show where each table starts. Outlined labels show the inner section it falls back to in Act III.</span>
+  )}
+  <span class="link inline-block mt-3 text-sm">Open the full-size map</span>
+</a>

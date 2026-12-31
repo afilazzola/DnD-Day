@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className = "w-12 h-12" } = Astro.props;
+
+// East and West are the same drawing, mirrored, because they are two halves of one keep.
+const keep = "M5 43V14h4v4h4v-4h4v4h4v-4h4v29M12 43v-8a3 3 0 0 1 6 0v8M15 23v5M25 27h5v4h5v-4h5v16M2 43h44";
+const paths: Record<string, string> = {
+  "mountain-pass": "M2 41 16 14l7 13M46 41 33 9 19 41M29 19l4 3 4-3M12 22l4 2 3-3M23 41c0-5 5-5 4-10",
+  "the-wall": "M3 43V15h6v5h6v-5h6v5h6v-5h6v5h6v-5h6v28zM3 27h42M3 35h42M14 27v8M31 27v8M22 35v8M38 35v8M8 35v8",
+  "east-keep": keep,
+  "west-keep": keep,
+};
+---
+
+<svg
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+  class={className}
+>
+  <path d={paths[id]} transform={id === "east-keep" ? "matrix(-1 0 0 1 48 0)" : undefined}></path>
+</svg>

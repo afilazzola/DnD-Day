@@ -1,171 +1,128 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import TheaterCard from '../components/TheaterCard.astro';
-import NewsletterSignup from '../components/NewsletterSignup.astro';
-import theaters from '../data/theaters.json';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Included from "../components/Included.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
+import TheaterCard from "../components/TheaterCard.astro";
+import data from "../data/theaters.json";
+import event from "../data/event.json";
 ---
 
 <BaseLayout
-  title="Operation Golden Sword - Epic D&D Event June 2026"
-  description="Join Operation Golden Sword, an epic 4-theater D&D event on June 6, 2026 in Toronto. Storm beaches, siege fortresses, and battle for Amn in this massive multi-table campaign."
+  title={`${event.name}: a four-table D&D event in Toronto`}
+  description="Four tables of Dungeons & Dragons defend one mountain fortress together, on handcrafted terrain. $30 includes your seat, a full meal and takeaways. Toronto, 2027."
 >
-  <!-- Hero Section -->
   <Hero
-    title="Operation Golden Sword"
-    subtitle="DnD Day Event"
-    description="Thank you to everyone who answered the call. Operation Golden Sword was an unforgettable battle. Stay connected for the next adventure."
+    title={event.name}
+    subtitle="A multi-table Dungeons & Dragons epic"
+    description="Four tables. One mountain fortress. Everyone defends it together. Coming to Toronto in 2027."
     backgroundImage="/images/hero-banner.jpg"
     backgroundVideo="/images/DnD-Day Banner.mp4"
-    ctaText="Join the Mailing List"
     ctaHref="/signup"
   />
 
-  <!-- Story Teaser -->
-  <section class="py-20 bg-dnd-bg-secondary">
-    <div class="container-custom">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <!-- Image -->
-        <div class="order-2 lg:order-1">
-          <div class="relative rounded-lg overflow-hidden shadow-2xl">
-            <img
-              src="/images/athkalta.jpg"
-              alt="The city of Athkatla under siege"
-              class="w-full h-auto object-cover"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-dnd-bg/60 to-transparent"></div>
-          </div>
+  <!-- What this is -->
+  <section class="py-16 md:py-24">
+    <div class="container-custom grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
+      <div class="lg:col-span-2">
+        <h2 class="mb-6">One battle, played at four tables</h2>
+        <div class="space-y-4 text-lg text-dnd-text-muted">
+          <p>
+            You sit down with a small group and a Dungeon Master, the person who runs the game. Three
+            other tables are doing the same thing in the same room, at the same time.
+          </p>
+          <p>
+            All four are defending the same fortress. When one table wins or loses ground, the battle
+            changes for the other three.
+          </p>
+          <p>
+            It takes an evening, dinner is included, and you don't need to know anyone to join.
+          </p>
         </div>
+        <a href="/event" class="link inline-block mt-6 text-lg">How the evening works</a>
+      </div>
+      <figure class="lg:col-span-3">
+        <img src="/photos/table-laughing.webp" alt="Players laughing around a table covered in terrain, dice and snacks" width="1400" height="932" class="photo" />
+        <figcaption class="mt-3 text-sm text-dnd-text-muted">Players at last year's event in Etobicoke, June 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-        <!-- Text Content -->
-        <div class="order-1 lg:order-2 text-center lg:text-left">
-          <p class="section-title">The Setting</p>
-          <h2 class="text-3xl md:text-4xl font-display mb-6">
-            <span class="gold-gradient">The Kingdom of Amn Has Fallen</span>
-          </h2>
-          <p class="text-dnd-text-muted text-lg leading-relaxed mb-6">
-            Its capital city, <strong class="text-dnd-text">Athkatla</strong>, has been enslaved by
-            <a href="/enemies" class="text-dnd-secondary hover:text-dnd-primary transition-colors font-semibold">High Forgemaster Tharûm Blackmantle</a> and his Iron Conclave.
-            Massive armies guard every land approach — but the coastline remains the only viable weakness.
+  <!-- Terrain -->
+  <section class="py-16 md:py-24 bg-dnd-bg-secondary">
+    <div class="container-custom">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-10">
+        <img src="/photos/ruins.webp" alt="A handmade stone ruin with a checkered floor, seen from above during play" loading="lazy" class="photo col-span-2 lg:row-span-2 h-full" />
+        <img src="/photos/miniatures.webp" alt="Painted miniatures lined up behind a Dungeon Master's screen" loading="lazy" class="photo aspect-[4/3]" />
+        <img src="/photos/stone-arch.webp" alt="Close view of a hand-carved miniature stone wall with a pointed arch" loading="lazy" class="photo aspect-[4/3]" />
+        <img src="/photos/dm-airships.webp" alt="A Dungeon Master reading to players over a sky map with model airships" loading="lazy" class="photo aspect-[4/3]" />
+        <img src="/photos/cathedral-table.webp" alt="A Dungeon Master leaning over the cathedral model as players look on" loading="lazy" class="photo aspect-[4/3]" />
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 md:gap-16">
+        <h2>This year's stone fortress</h2>
+        <div class="text-lg text-dnd-text-muted">
+          <p>
+            We're building a fortress that is 14' long and 4' wide. It has a mountain pass, an outer wall and
+            a main keep, and all four tables fight over it.
           </p>
-          <p class="text-dnd-text-muted text-lg leading-relaxed mb-8">
-            This vulnerability has drawn a desperate gamble: <strong class="text-dnd-primary">a full-scale amphibious invasion.</strong>
+          <p class="mt-4">
+            These photos show the terrain we made for last year's event.
           </p>
-          <a href="/story" class="btn btn-secondary">
-            Read the Full Story
-          </a>
+          <a href="/custom-terrain" class="link inline-block mt-4">See the terrain</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Theaters Preview -->
-  <section class="py-20">
-    <div class="container-custom">
-      <div class="text-center mb-12">
-        <p class="section-title">Choose Your Battle</p>
-        <h2 class="text-3xl md:text-4xl font-display">
-          <span class="gold-gradient">Four Theaters of War</span>
-        </h2>
-        <p class="text-dnd-text-muted mt-4 max-w-2xl mx-auto">
-          The invasion splits into four critical theaters. Each plays a vital role.
-          Success or failure in one affects all others.
+  <!-- Story and theaters -->
+  <section class="py-16 md:py-24">
+    <div class="container-custom grid lg:grid-cols-2 gap-12 lg:gap-20">
+      <div>
+        <img src="/photos/athkatla.webp" alt="Illustration of the city of Athkatla on its hill, seen from the sea" width="1400" height="700" loading="lazy" class="photo mb-8" />
+        <h2 class="mb-6">The call was a trap</h2>
+        <div class="space-y-4 text-lg text-dnd-text-muted">
+          <p>
+            A year ago, a band of adventurers freed the city of Athkatla. The warlord who held it,
+            High Forgemaster Blackmantle, slipped away before they reached him.
+          </p>
+          <p>
+            Now duergar raiders are burning farms near Lake Esmel, and the kingdom of Amn has asked the
+            same adventurers for help. It should be a few small bands. Blackmantle is waiting with
+            thousands.
+          </p>
+          <p>The only shelter is an old mountain fortress called Esmelwatch.</p>
+        </div>
+        <a href="/story" class="link inline-block mt-6 text-lg">Read the story</a>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-2xl mb-2">Four places to hold</h2>
+        <p class="text-dnd-text-muted mb-3">
+          Each table defends one part of the fortress. We call these theaters.
         </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {theaters.theaters.map((theater) => (
-          <TheaterCard
-            id={theater.id}
-            name={theater.name}
-            role={theater.role}
-            tone={theater.tone}
-            color={theater.color}
-            icon={theater.icon}
-          />
-        ))}
-      </div>
-
-      <div class="text-center mt-10">
-        <a href="/theaters" class="btn btn-secondary">
-          Explore All Theaters
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- The Enemy -->
-  <section class="py-20 bg-dnd-bg-secondary">
-    <div class="container-custom">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <p class="section-title">Know Your Enemy</p>
-          <h2 class="text-3xl md:text-4xl font-display mb-6">
-            <span class="gold-gradient">The Iron Conclave</span>
-          </h2>
-          <p class="text-dnd-text-muted leading-relaxed mb-4">
-            A militarized alliance of <strong class="text-dnd-text">Duergar (Dark Dwarves)</strong> and
-            <strong class="text-dnd-text">Orc War-Clans</strong>, united under a single, merciless doctrine.
-          </p>
-          <p class="text-dnd-text-muted leading-relaxed mb-6">
-            Their alliance is rare, unnatural, and deeply alarming to the wider world.
-            This is not a raiding force — <strong class="text-dnd-secondary">this is an occupation.</strong>
-          </p>
-
-          <div class="space-y-3">
-            <div class="flex items-center gap-3 text-dnd-text-muted">
-              <span class="text-dnd-secondary">⚙️</span>
-              <span>Industrialized war</span>
-            </div>
-            <div class="flex items-center gap-3 text-dnd-text-muted">
-              <span class="text-dnd-secondary">⚙️</span>
-              <span>Ruthless efficiency</span>
-            </div>
-            <div class="flex items-center gap-3 text-dnd-text-muted">
-              <span class="text-dnd-secondary">⚙️</span>
-              <span>Rigid command structures</span>
-            </div>
-            <div class="flex items-center gap-3 text-dnd-text-muted">
-              <span class="text-dnd-secondary">⚙️</span>
-              <span>War as a machine, not a crusade</span>
-            </div>
-          </div>
+        <div class="divide-y divide-dnd-border border-y border-dnd-border">
+          {data.theaters.map((theater) => <TheaterCard theater={theater} />)}
         </div>
-
-        <a href="/enemies" class="card border-dnd-secondary group block hover:border-dnd-primary transition-colors">
-          <div class="text-center">
-            <span class="text-6xl mb-4 block">👑</span>
-            <h3 class="font-display text-2xl text-dnd-secondary group-hover:text-dnd-primary transition-colors mb-2">High Forgemaster Tharûm Blackmantle</h3>
-            <p class="text-dnd-primary text-sm mb-4">Duergar Warlord / Artificer / Warlock</p>
-            <p class="text-dnd-text-muted text-sm leading-relaxed mb-4">
-              Seeks to rule one of the wealthiest kingdoms on the Sword Coast.
-              Employs enslaved fire elementals, bound fiends, and shadow-forged engines as battlefield artillery.
-              Believes resistance is futile.
-            </p>
-            <span class="text-dnd-primary text-sm font-display uppercase tracking-wider group-hover:underline">
-              Learn More About the Enemy →
-            </span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Thank You / Newsletter CTA -->
-  <section class="py-24">
-    <div class="container-custom text-center">
-      <h2 class="text-3xl md:text-5xl font-display mb-6">
-        <span class="gold-gradient">Thank You for Answering the Call</span>
-      </h2>
-      <p class="text-dnd-text-muted text-lg mb-10 max-w-xl mx-auto">
-        Operation Golden Sword has concluded. It was an honour to fight alongside every hero, DM, and spectator who joined us. Want to be first in line for the next campaign?
+  <!-- Price -->
+  <section class="py-16 md:py-24 bg-dnd-bg-secondary">
+    <div class="container-custom">
+      <h2 class="mb-3">{event.price}, all in</h2>
+      <p class="text-lg text-dnd-text-muted max-w-2xl mb-10">
+        We are volunteers and this is a not-for-profit event. Your ticket covers the hall, the food and
+        the materials.
       </p>
-      <div class="max-w-lg mx-auto border-t border-dnd-border pt-10">
-        <NewsletterSignup
-          title="Join the list for the next event"
-          description="Be the first to hear when we announce our next campaign."
-        />
-      </div>
+      <Included />
+    </div>
+  </section>
+
+  <!-- Mailing list -->
+  <section class="py-16 md:py-24">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <img src="/photos/group.webp" alt="Everyone who played in 2026, gathered behind a table of terrain" loading="lazy" class="photo" />
+      <div><NewsletterSignup /></div>
     </div>
   </section>
 </BaseLayout>

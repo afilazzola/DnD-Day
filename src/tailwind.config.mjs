@@ -4,39 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Main colors
-        'dnd-bg': '#0a0d14',
-        'dnd-bg-secondary': '#141b26',
-        'dnd-primary': '#c9a227',
-        'dnd-secondary': '#8b0000',
-        'dnd-accent': '#6aab5a',
-        'dnd-text': '#f7f3ec',
-        'dnd-text-muted': '#b8b0a4',
-        'dnd-border': '#2a3444',
-        // Theater colors
-        'theater-assault': '#8b4513',
-        'theater-siege': '#4a4a4a',
-        'theater-portals': '#4b0082',
-        'theater-air': '#1e90ff',
+        // Weathered slate, off-white and gold
+        'dnd-bg': '#232b34',
+        'dnd-bg-secondary': '#2d3742',
+        'dnd-primary': '#ecc663',
+        'dnd-secondary': '#fbb3a5', // light enough to read as text on slate
+        'dnd-accent': '#b3dda4',
+        'dnd-text': '#f6f2ea',
+        'dnd-text-muted': '#dcd9d2',
+        'dnd-border': '#4f5b68',
+        // Theaters
+        'theater-pass': '#b7d0e2',
+        'theater-wall': '#d8c8ae',
+        'theater-east': '#f0b987',
+        'theater-west': '#c6bdec',
+        // Theaters from Part One (used by the /golden-sword archive)
+        'theater-assault': '#ecb78d',
+        'theater-siege': '#c8cdd3',
+        'theater-portals': '#cfbaf0',
+        'theater-air': '#a3cff9',
       },
       fontFamily: {
         display: ['Cinzel', 'serif'],
         body: ['Source Sans Pro', 'sans-serif'],
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
       },
     },
   },

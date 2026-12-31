@@ -4,4 +4,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://dndday.com/sitemap-index.xml
+Sitemap: https://legendarydnd.ca/sitemap-index.xml

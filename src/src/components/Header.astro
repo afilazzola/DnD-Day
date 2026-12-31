@@ -1,188 +1,77 @@
 ---
-interface NavItem {
-  href?: string;
-  label: string;
-  children?: { href: string; label: string }[];
-}
+import groups from "../data/nav.json";
 
-const navItems: NavItem[] = [
-  { href: '/', label: 'Home' },
-  {
-    label: 'The Story',
-    children: [
-      { href: '/story', label: 'Campaign Overview' },
-      { href: '/enemies', label: 'The Enemies' },
-      { href: '/briefing', label: 'Mission Briefing' },
-      { href: '/theaters', label: 'Theaters' },
-    ],
-  },
-  {
-    label: 'The Event',
-    children: [
-      { href: '/event', label: 'Event Details' },
-      { href: '/custom-terrain', label: 'Custom Terrain' },
-      { href: '/players', label: 'For Players' },
-      { href: '/dm-prep', label: 'For DMs' },
-      { href: '/spectators', label: 'For Spectators' },
-      { href: '/war-board', label: 'War Board' },
-      { href: '/gallery', label: 'Gallery' },
-    ],
-  },
-  {
-    label: 'Support',
-    children: [
-      { href: '/support', label: 'Support the Event' },
-      { href: '/crew', label: 'Crew' },
-    ],
-  },
-  { href: '/signup', label: 'Sign Up' },
-  { href: '/contact', label: 'Contact' },
-];
-
-const currentPath = Astro.url.pathname;
-
-function isActive(item: NavItem): boolean {
-  if (item.href) {
-    return currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-  }
-  if (item.children) {
-    return item.children.some(child => currentPath === child.href || currentPath.startsWith(child.href));
-  }
-  return false;
-}
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-dnd-bg/95 backdrop-blur-sm border-b border-dnd-border">
-  <nav class="container-custom">
+  <nav class="container-custom" aria-label="Main">
     <div class="flex items-center justify-between h-16 md:h-20">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 group">
-        <img src="/images/logo.png" alt="DnD Day" class="h-[72px] md:h-[84px] w-auto" />
+      <a href="/">
+        <img src="/images/logo-transparent.png" alt="Legendary DnD home" width="549" height="180" class="h-11 md:h-14 w-auto" />
       </a>
 
-      <!-- Desktop Navigation -->
-      <ul class="hidden md:flex items-center gap-1">
-        {navItems.map((item) => (
-          <li class="relative group">
-            {item.children ? (
-              <>
-                <button
-                  class:list={[
-                    'px-4 py-2 font-display text-sm uppercase tracking-wider transition-colors rounded flex items-center gap-1',
-                    isActive(item)
-                      ? 'text-dnd-primary bg-dnd-primary/10'
-                      : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg-secondary'
-                  ]}
-                >
-                  {item.label}
-                  <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <ul class="absolute top-full left-0 mt-1 py-2 bg-dnd-bg-secondary border border-dnd-border rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-[180px]">
-                  {item.children.map((child) => (
-                    <li>
-                      <a
-                        href={child.href}
-                        class:list={[
-                          'block px-4 py-2 text-sm transition-colors',
-                          currentPath === child.href
-                            ? 'text-dnd-primary bg-dnd-primary/10'
-                            : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg'
-                        ]}
-                      >
-                        {child.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <a
-                href={item.href}
-                class:list={[
-                  'px-4 py-2 font-display text-sm uppercase tracking-wider transition-colors rounded block',
-                  isActive(item)
-                    ? 'text-dnd-primary bg-dnd-primary/10'
-                    : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg-secondary'
-                ]}
-              >
-                {item.label}
-              </a>
-            )}
+      <ul class="hidden md:flex items-center gap-2 lg:gap-4">
+        {groups.map((group, i) => (
+          <li class="nav-group relative">
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-controls={`nav-${i}`}
+              class:list={[
+                "flex items-center gap-2 px-3 py-2 font-display",
+                group.links.some(([href]) => isActive(href)) ? "text-dnd-primary" : "text-dnd-text hover:text-dnd-primary",
+              ]}
+            >
+              {group.title}
+              <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+            </button>
+            <div id={`nav-${i}`} class="nav-panel absolute top-full left-0 pt-2">
+              <ul class="min-w-[14rem] py-2 rounded bg-dnd-bg-secondary border border-dnd-border shadow-xl">
+                {group.links.map(([href, label]) => (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={isActive(href) ? "page" : undefined}
+                      class:list={["block px-5 py-2 hover:bg-dnd-bg hover:text-dnd-primary", isActive(href) ? "text-dnd-primary" : "text-dnd-text"]}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
+        <li class="ml-2"><a href="/signup" class="btn btn-primary !px-4 !py-2">Sign Up</a></li>
       </ul>
 
-      <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden p-2 text-dnd-text-muted hover:text-dnd-text transition-colors"
-        aria-label="Toggle menu"
+        type="button"
+        class="md:hidden px-3 py-2 font-display text-dnd-text"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
       >
-        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        Menu
       </button>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
-      <ul class="flex flex-col gap-1">
-        {navItems.map((item, index) => (
-          <li>
-            {item.children ? (
-              <div class="mobile-dropdown" data-dropdown={index}>
-                <button
-                  class:list={[
-                    'w-full flex items-center justify-between px-4 py-3 font-display text-sm uppercase tracking-wider transition-colors rounded',
-                    isActive(item)
-                      ? 'text-dnd-primary bg-dnd-primary/10'
-                      : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg-secondary'
-                  ]}
-                >
-                  {item.label}
-                  <svg class="w-4 h-4 transition-transform dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <ul class="hidden dropdown-content pl-4 mt-1 space-y-1">
-                  {item.children.map((child) => (
-                    <li>
-                      <a
-                        href={child.href}
-                        class:list={[
-                          'block px-4 py-2 text-sm transition-colors rounded',
-                          currentPath === child.href
-                            ? 'text-dnd-primary bg-dnd-primary/10'
-                            : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg-secondary'
-                        ]}
-                      >
-                        {child.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <a
-                href={item.href}
-                class:list={[
-                  'block px-4 py-3 font-display text-sm uppercase tracking-wider transition-colors rounded',
-                  isActive(item)
-                    ? 'text-dnd-primary bg-dnd-primary/10'
-                    : 'text-dnd-text-muted hover:text-dnd-text hover:bg-dnd-bg-secondary'
-                ]}
-              >
-                {item.label}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
+    <div id="mobile-menu" class="hidden md:hidden pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      {groups.map((group) => (
+        <div class="border-t border-dnd-border py-4">
+          <p class="font-display text-dnd-primary mb-1">{group.title}</p>
+          <ul class="grid grid-cols-2 gap-x-4">
+            {group.links.map(([href, label]) => (
+              <li>
+                <a href={href} aria-current={isActive(href) ? "page" : undefined} class:list={["block py-2", isActive(href) ? "text-dnd-primary" : "text-dnd-text"]}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <a href="/signup" class="btn btn-primary w-full">Sign Up</a>
     </div>
   </nav>
 </header>
@@ -190,28 +79,60 @@ function isActive(item: NavItem): boolean {
 <!-- Spacer for fixed header -->
 <div class="h-16 md:h-20"></div>
 
-<script>
-  // Mobile menu toggle
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
-  const closeIcon = document.getElementById('close-icon');
+<style>
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .nav-group.open .nav-panel {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
 
-  menuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
-    menuIcon?.classList.toggle('hidden');
-    closeIcon?.classList.toggle('hidden');
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  btn?.addEventListener("click", () => {
+    const hidden = menu?.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(!hidden));
+    btn.textContent = hidden ? "Menu" : "Close";
   });
 
-  // Mobile dropdown toggles
-  document.querySelectorAll('.mobile-dropdown').forEach((dropdown) => {
-    const button = dropdown.querySelector('button');
-    const content = dropdown.querySelector('.dropdown-content');
-    const arrow = dropdown.querySelector('.dropdown-arrow');
-
-    button?.addEventListener('click', () => {
-      content?.classList.toggle('hidden');
-      arrow?.classList.toggle('rotate-180');
+  // Dropdowns open on hover with a mouse, and on click for touch and keyboard
+  const navGroups = [...document.querySelectorAll<HTMLElement>(".nav-group")];
+  const show = (target: HTMLElement | null) =>
+    navGroups.forEach((group) => {
+      group.classList.toggle("open", group === target);
+      group.querySelector("button")?.setAttribute("aria-expanded", String(group === target));
     });
+
+  navGroups.forEach((group) => {
+    const button = group.querySelector("button")!;
+    let openedByHover = false;
+    group.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      openedByHover = !group.classList.contains("open");
+      show(group);
+    });
+    group.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && show(null));
+    button.addEventListener("click", () => {
+      // The first click after hovering should not close what hovering just opened
+      if (openedByHover) openedByHover = false;
+      else show(group.classList.contains("open") ? null : group);
+    });
+    group.addEventListener("focusout", (e) => {
+      if (!group.contains(e.relatedTarget as Node)) show(null);
+    });
+    group.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      show(null);
+      button.focus();
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!navGroups.some((group) => group.contains(e.target as Node))) show(null);
   });
 </script>
