@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
+<BaseLayout archive
   title="Custom Terrain & Miniatures"
   description="Handcrafted battlefields for every theater of war — beaches, forests, cathedral chambers, and skies. See the custom terrain built for DnD Day Operation Golden Sword."
 >
@@ -306,7 +306,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">🏖️</span>
             <h3 class="font-display text-dnd-primary mb-2">Beach Terrain</h3>
             <p class="text-dnd-text-muted text-sm">
               Sandy shores, rocky outcrops, and coastal fortifications for the amphibious assault.
@@ -314,7 +313,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">🌲</span>
             <h3 class="font-display text-dnd-primary mb-2">Forest Terrain</h3>
             <p class="text-dnd-text-muted text-sm">
               Dense woodland with trees, undergrowth, and hidden paths for tactical maneuvering.
@@ -322,7 +320,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">🏰</span>
             <h3 class="font-display text-dnd-primary mb-2">Dungeon Terrain</h3>
             <p class="text-dnd-text-muted text-sm">
               Stone corridors, soaring nave, and the Cathedral's interior chambers.
@@ -330,7 +327,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">⛵</span>
             <h3 class="font-display text-dnd-primary mb-2">Boats & Ships</h3>
             <p class="text-dnd-text-muted text-sm">
               Landing craft, transport vessels, and naval ships for the beach invasion.
@@ -338,7 +334,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">🎈</span>
             <h3 class="font-display text-dnd-primary mb-2">Airships</h3>
             <p class="text-dnd-text-muted text-sm">
               Flying vessels and platforms for the Storm Riders' aerial combat theater.
@@ -346,7 +341,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="card text-center">
-            <span class="text-4xl mb-4 block">🌀</span>
             <h3 class="font-display text-dnd-primary mb-2">Portals</h3>
             <p class="text-dnd-text-muted text-sm">
               Arcane gateways and teleportation circles for Bête noire's infiltration.
@@ -370,7 +364,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <div class="card bg-dnd-primary/10 border-dnd-primary">
           <div class="flex items-start gap-4">
-            <span class="text-4xl">🎭</span>
             <div>
               <h3 class="font-display text-dnd-primary mb-3">Your Miniature</h3>
               <p class="text-dnd-text-muted leading-relaxed mb-4">
@@ -391,21 +384,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="py-16">
-    <div class="container-custom text-center">
-      <h2 class="text-2xl md:text-3xl font-display mb-4">
-        <span class="gold-gradient">Ready to Storm the Beach?</span>
-      </h2>
-      <p class="text-dnd-text-muted mb-8 max-w-xl mx-auto">
-        Sign up now to secure your spot in Operation Golden Sword.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/signup" class="btn btn-primary">Sign Up Now</a>
-        <a href="/contact" class="btn btn-secondary">Questions? Contact Us</a>
-      </div>
-    </div>
-  </section>
 
   <!-- Lightbox Modal -->
   <div

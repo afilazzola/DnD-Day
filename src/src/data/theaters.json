@@ -1,0 +1,67 @@
+{
+  "acts": [
+    {
+      "number": "Act I",
+      "title": "The Open Plains",
+      "summary": "All four tables ride out to stop a few duergar raiders between Athkatla and Lake Esmel. They find an army of thousands instead, and have to fight their way back to the fortress."
+    },
+    {
+      "number": "Act II",
+      "title": "The Siege",
+      "summary": "The gates close and the army arrives. Each table takes a different part of Esmelwatch and tries to hold it."
+    },
+    {
+      "number": "Act III",
+      "title": "The Inner Keep",
+      "summary": "The outer defences give way. Every table falls back to an inner level of the fortress for the last stand."
+    }
+  ],
+  "theaters": [
+    {
+      "id": "mountain-pass",
+      "name": "The Mountain Pass",
+      "color": "pass",
+      "short": "Hold the narrow road west of the wall so the army can't get in behind the fortress.",
+      "style": "Ambushes, bad footing and tight spaces. Good for players who like using the terrain.",
+      "actII": "A single road runs through the mountains just west of the wall. It is narrow enough for a small company to hold against a much larger force, as long as nobody finds a way around you.",
+      "actIII": "When the road is lost, the fight moves underground into the tunnels and caves that connect the pass to the courtyard. Duergar are at home in the dark.",
+      "win": "The defenders inside the fortress only have to fight in one direction.",
+      "lose": "Enemy troops come out behind the Wall and the Keep."
+    },
+    {
+      "id": "the-wall",
+      "name": "The Wall",
+      "color": "wall",
+      "short": "Stand on the ramparts against ladders, siege towers and artillery.",
+      "style": "Large, open combat with a lot of enemies. Good for players who want to be in the thick of it.",
+      "actII": "The outer wall takes the first and heaviest assault. Push back ladders, break siege engines, and decide which sections are worth saving.",
+      "actIII": "Once the wall is breached, you fight through the courtyard behind it, buying time for everyone still falling back.",
+      "win": "Fewer enemies and siege engines reach the Keep.",
+      "lose": "The army pours into the courtyard, and both sides of the Keep feel it."
+    },
+    {
+      "id": "east-keep",
+      "name": "East Keep",
+      "color": "east",
+      "pair": "west-keep",
+      "short": "Defend the east side of the main gate and keep, alongside the table holding the west.",
+      "style": "Close defence, teamwork and hard choices. Good for players who like to plan together.",
+      "actII": "The main gate sits between two sides of the keep, and two tables share the job of holding it. Yours has the east: its towers, its stairs and its half of the gate.",
+      "actIII": "The gate falls and the fighting moves into the east halls. You defend them room by room, back toward the centre of the keep.",
+      "win": "West Keep can put everything into its own side.",
+      "lose": "West Keep is flanked through the lost halls."
+    },
+    {
+      "id": "west-keep",
+      "name": "West Keep",
+      "color": "west",
+      "pair": "east-keep",
+      "short": "Defend the west side of the main gate and keep, alongside the table holding the east.",
+      "style": "Close defence, teamwork and hard choices. Good for players who like to plan together.",
+      "actII": "The main gate sits between two sides of the keep, and two tables share the job of holding it. Yours has the west: its towers, its stairs and its half of the gate.",
+      "actIII": "The gate falls and the fighting moves into the west halls. You defend them room by room, back toward the centre of the keep.",
+      "win": "East Keep can put everything into its own side.",
+      "lose": "East Keep is flanked through the lost halls."
+    }
+  ]
+}

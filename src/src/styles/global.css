@@ -4,6 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Stone texture: one tile of coarse mottling, one of fine grain */
+:root {
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .022' numOctaves='6' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .8 0 0 0 0 .86 .9 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23m)' opacity='.13'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E");
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -11,6 +17,7 @@
 
   body {
     @apply bg-dnd-bg text-dnd-text font-body antialiased leading-relaxed;
+    background-image: var(--grain), var(--mottle);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -29,6 +36,12 @@
     @apply text-2xl md:text-3xl leading-snug;
   }
 
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-dnd-primary;
+  }
+
   a {
     @apply transition-colors duration-200;
   }
@@ -40,27 +53,46 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 font-display font-semibold text-sm uppercase tracking-wider rounded transition-all duration-200 transform;
+    @apply inline-flex items-center justify-center px-6 py-3 font-display font-semibold text-sm uppercase tracking-wider rounded transition-colors duration-200;
   }
 
   .btn-primary {
-    @apply bg-dnd-primary text-dnd-bg hover:bg-yellow-500 hover:scale-105 hover:shadow-lg hover:shadow-dnd-primary/40 active:scale-95;
+    @apply bg-dnd-primary text-dnd-bg hover:bg-[#f0cd6c];
   }
 
   .btn-secondary {
-    @apply border-2 border-dnd-primary text-dnd-primary hover:bg-dnd-primary hover:text-dnd-bg hover:scale-105 active:scale-95;
+    @apply border-2 border-dnd-primary text-dnd-primary hover:bg-dnd-primary hover:text-dnd-bg;
   }
 
   .card {
-    @apply bg-dnd-bg-secondary border border-dnd-border rounded-lg p-6 transition-all duration-300 hover:border-dnd-primary/50;
+    @apply bg-dnd-bg-secondary border border-dnd-border rounded-lg p-6 transition-colors duration-200;
   }
 
   .section-title {
-    @apply text-dnd-primary mb-2 text-sm uppercase tracking-[0.2em] font-display;
+    @apply text-dnd-primary mb-2 text-sm font-display;
   }
 
+  /* Lighter band of stone, with torchlight falling from the top edge */
+  section.bg-dnd-bg-secondary {
+    background-image: var(--grain), var(--mottle),
+      radial-gradient(60rem 18rem at 50% 0, rgb(224 160 76 / 0.13), transparent);
+  }
+
+  .torchlight {
+    background-image: radial-gradient(50rem 22rem at 12% 0, rgb(224 160 76 / 0.2), transparent 75%);
+  }
+
+  .photo {
+    @apply w-full rounded object-cover border border-black/30 shadow-lg;
+  }
+
+  .link {
+    @apply text-dnd-primary underline underline-offset-4 decoration-dnd-primary/50 hover:decoration-dnd-primary;
+  }
+
+  /* Part One headings keep their original class */
   .gold-gradient {
-    @apply bg-gradient-to-r from-dnd-primary via-yellow-500 to-dnd-primary bg-clip-text text-transparent;
+    @apply text-dnd-text;
   }
 }
 
@@ -70,14 +102,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0d14;
+  background: #232b34;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a3444;
+  background: #566371;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c9a227;
+  background: #e0b84c;
 }

@@ -16,7 +16,7 @@ const {
   tone,
   color,
   icon,
-  href = `/theaters/${id}`,
+  href = `/golden-sword/theaters/${id}`,
 } = Astro.props;
 
 const colorClasses: Record<string, string> = {
@@ -26,12 +26,6 @@ const colorClasses: Record<string, string> = {
   "theater-air": "border-theater-air hover:bg-theater-air/10",
 };
 
-const iconMap: Record<string, string> = {
-  sword: "⚔️",
-  catapult: "☄️",
-  portal: "🌀",
-  dragon: "🐦‍🔥",
-};
 ---
 
 <a
@@ -42,7 +36,6 @@ const iconMap: Record<string, string> = {
   ]}
 >
   <div class="flex items-start gap-4">
-    <span class="text-4xl">{iconMap[icon] || "⚔️"}</span>
     <div class="flex-1">
       <h3
         class="font-display text-xl text-dnd-text group-hover:text-dnd-primary transition-colors mb-2"

@@ -1,135 +1,41 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import event from "../data/event.json";
 
 const RECAPTCHA_SITE_KEY = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
 const API_ENDPOINT = import.meta.env.PUBLIC_API_ENDPOINT;
 ---
 
 <BaseLayout
-  title="Contact the DnD Day Team"
-  description="Get in touch with the DnD Day organizers. Questions about Operation Golden Sword? We're here to help."
+  title="Contact"
+  description="Questions about The Siege of Esmelwatch? Email us, join the Discord, or send a message."
 >
-  <!-- Header -->
-  <section class="py-16 bg-dnd-bg-secondary">
-    <div class="container-custom text-center">
-      <p class="section-title">Get in Touch</p>
-      <h1 class="text-4xl md:text-5xl font-display mb-4">
-        <span class="gold-gradient">Contact Us</span>
-      </h1>
-      <p class="text-dnd-text-muted text-lg max-w-2xl mx-auto">
-        Have questions about DnD Day? Want to learn more about Operation Golden
-        Sword? We'd love to hear from you.
-      </p>
-    </div>
-  </section>
+  <PageHeader title="Contact" intro="Ask us anything, including the questions you think are too basic." />
 
-  <!-- Contact Section -->
-  <section class="py-16">
+  <section class="pb-20">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-12">
-          <!-- Contact Info -->
+      <div>
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
           <div>
-            <h2 class="text-2xl font-display text-dnd-primary mb-6">
-              Quick Contact
-            </h2>
+            <dl class="divide-y divide-dnd-border border-y border-dnd-border mb-10">
+              <div class="grid grid-cols-[6rem_1fr] gap-4 py-4"><dt class="font-display text-dnd-primary">Email</dt><dd><a href={`mailto:${event.email}`} class="link">{event.email}</a></dd></div>
+              <div class="grid grid-cols-[6rem_1fr] gap-4 py-4"><dt class="font-display text-dnd-primary">Discord</dt><dd><a href={event.discord} target="_blank" rel="noopener noreferrer nofollow" class="link">Join the server</a></dd></div>
+              <div class="grid grid-cols-[6rem_1fr] gap-4 py-4"><dt class="font-display text-dnd-primary">Instagram</dt><dd><a href={event.instagram} target="_blank" rel="noopener noreferrer nofollow" class="link">@legendarydnd</a></dd></div>
+            </dl>
 
-            <div class="space-y-6">
-              <div class="card">
-                <div class="flex items-start gap-4">
-                  <span class="text-2xl">📧</span>
-                  <div>
-                    <h3 class="font-display text-dnd-text mb-1">Email</h3>
-                    <p class="text-dnd-text-muted text-sm">
-                      info@legendarydnd.ca
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="flex items-start gap-4">
-                  <span class="text-2xl">💬</span>
-                  <div>
-                    <h3 class="font-display text-dnd-text mb-1">Discord</h3>
-                    <p class="text-dnd-text-muted text-sm">
-                      Join our Discord server for event updates and party chat.
-                    </p>
-                    <a
-                      href="https://discord.gg/mV4ZThMVsb"
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      class="text-dnd-primary text-sm hover:underline inline-block mt-1"
-                    >
-                      Join the server →
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="flex items-start gap-4">
-                  <span class="text-2xl">🐦</span>
-                  <div>
-                    <h3 class="font-display text-dnd-text mb-1">
-                      Social Media
-                    </h3>
-                    <p class="text-dnd-text-muted text-sm">
-                      Follow us for updates
-                    </p>
-                    <a
-                      href="https://www.instagram.com/legendarydnd"
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      class="text-dnd-primary text-sm hover:underline inline-block mt-1"
-                    >
-                      @legendarydnd →
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-8">
-              <h3 class="font-display text-dnd-primary mb-4">
-                Common Questions
-              </h3>
-              <div class="space-y-4">
-                <div>
-                  <p class="text-dnd-text text-sm font-medium">
-                    What level should my character be?
-                  </p>
-                  <p class="text-dnd-text-muted text-sm">
-                    Character requirements will be announced closer to the
-                    event.
-                  </p>
-                </div>
-                <div>
-                  <p class="text-dnd-text text-sm font-medium">
-                    Can I switch theaters?
-                  </p>
-                  <p class="text-dnd-text-muted text-sm">
-                    Yes, contact us if you need to change your theater
-                    assignment.
-                  </p>
-                </div>
-                <div>
-                  <p class="text-dnd-text text-sm font-medium">
-                    Is food provided?
-                  </p>
-                  <p class="text-dnd-text-muted text-sm">
-                    Details about food will be announced with the event
-                    location.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <h2 class="text-2xl md:text-2xl mb-5">Quick answers</h2>
+            <dl class="space-y-5">
+              <div><dt class="font-display text-lg">When is it?</dt><dd class="text-dnd-text-muted">Sometime in 2027. The <a href="/signup" class="link">mailing list</a> will hear first.</dd></div>
+              <div><dt class="font-display text-lg">Is food included?</dt><dd class="text-dnd-text-muted">Yes. The {event.price} ticket covers pizza, snacks and sweets. Tell us about any allergies.</dd></div>
+              <div><dt class="font-display text-lg">Can beginners come?</dt><dd class="text-dnd-text-muted">Yes. We'll help you make a character before the day.</dd></div>
+            </dl>
           </div>
 
           <!-- Contact Form -->
           <div>
-            <h2 class="text-2xl font-display text-dnd-primary mb-6">
-              Send a Message
+            <h2 class="text-2xl md:text-2xl mb-6">
+              Send a message
             </h2>
 
             <form id="contact-form" class="card">

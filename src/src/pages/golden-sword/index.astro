@@ -1,8 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="The Story of Operation Golden Sword" description="Four acts. One objective. Follow the full campaign narrative — from the eve of invasion at Velen to the fall of Sainte-Mère-Église Cathedral. DnD Day, June 6, 2026.">
+<BaseLayout archive title="The Story of Operation Golden Sword" description="Four acts. One objective. Follow the full campaign narrative — from the eve of invasion at Velen to the fall of Sainte-Mère-Église Cathedral. DnD Day, June 6, 2026.">
   <!-- Header -->
   <section class="py-16 bg-dnd-bg-secondary">
     <div class="container-custom text-center">
@@ -32,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p>
             The Kingdom of Amn — one of the wealthiest powers on the Sword Coast — has fallen.
             Its capital city, <strong class="text-dnd-text">Athkatla</strong>, has been enslaved by
-            <a href="/enemies" class="text-dnd-secondary hover:text-dnd-primary transition-colors font-semibold">High Forgemaster Tharûm Blackmantle</a> and his <a href="/enemies" class="text-dnd-secondary hover:text-dnd-primary transition-colors font-semibold">Iron Conclave</a>.
+            <a href="/golden-sword/enemies" class="text-dnd-secondary hover:text-dnd-primary transition-colors font-semibold">High Forgemaster Tharûm Blackmantle</a> and his <a href="/golden-sword/enemies" class="text-dnd-secondary hover:text-dnd-primary transition-colors font-semibold">Iron Conclave</a>.
           </p>
           <p>
             Massive armies now guard every land approach into the kingdom, forming an impenetrable wall of
@@ -110,7 +110,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container-custom">
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
-          <span class="text-4xl">🏰</span>
           <div>
             <p class="section-title">Act I</p>
             <h2 class="text-3xl font-display">The Eve of War</h2>
@@ -194,7 +193,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container-custom">
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
-          <span class="text-4xl">⚔️</span>
           <div>
             <p class="section-title">Act II</p>
             <h2 class="text-3xl font-display">The Iron Tide</h2>
@@ -213,19 +211,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
 
         <div class="grid gap-4 mb-8">
-          <a href="/theaters/beach-assault" class="card border-l-4 border-theater-assault hover:border-theater-assault/80 group">
+          <a href="/golden-sword/theaters/beach-assault" class="card border-l-4 border-theater-assault hover:border-theater-assault/80 group">
             <h4 class="font-display text-dnd-text group-hover:text-dnd-primary transition-colors">Theater 1: Juno Beach (General Assault)</h4>
             <p class="text-dnd-text-muted text-sm">Shock force and distraction — brutal, relentless, high casualties</p>
           </a>
-          <a href="/theaters/siege-train" class="card border-l-4 border-theater-siege hover:border-theater-siege/80 group">
+          <a href="/golden-sword/theaters/siege-train" class="card border-l-4 border-theater-siege hover:border-theater-siege/80 group">
             <h4 class="font-display text-dnd-text group-hover:text-dnd-primary transition-colors">Theater 2: Gold Beach (Siege Train)</h4>
             <p class="text-dnd-text-muted text-sm">Strategic enablers — precision under fire</p>
           </a>
-          <a href="/theaters/portals-bridges" class="card border-l-4 border-theater-portals hover:border-theater-portals/80 group">
+          <a href="/golden-sword/theaters/portals-bridges" class="card border-l-4 border-theater-portals hover:border-theater-portals/80 group">
             <h4 class="font-display text-dnd-text group-hover:text-dnd-primary transition-colors">Theater 3: Portals & Bridges</h4>
             <p class="text-dnd-text-muted text-sm">Force multiplier — surgical, tense, isolated</p>
           </a>
-          <a href="/theaters/air-battle" class="card border-l-4 border-theater-air hover:border-theater-air/80 group">
+          <a href="/golden-sword/theaters/air-battle" class="card border-l-4 border-theater-air hover:border-theater-air/80 group">
             <h4 class="font-display text-dnd-text group-hover:text-dnd-primary transition-colors">Theater 4: Air Battle (Sky Control)</h4>
             <p class="text-dnd-text-muted text-sm">Air superiority — fast, dangerous, cinematic</p>
           </a>
@@ -267,7 +265,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="text-center mt-8">
-          <a href="/theaters" class="btn btn-secondary">
+          <a href="/golden-sword/theaters" class="btn btn-secondary">
             Explore All Theaters in Detail
           </a>
         </div>
@@ -280,7 +278,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container-custom">
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
-          <span class="text-4xl">🌉</span>
           <div>
             <p class="section-title">Act III</p>
             <h2 class="text-3xl font-display">The Bridge</h2>
@@ -384,7 +381,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container-custom">
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
-          <span class="text-4xl">🔥</span>
           <div>
             <p class="section-title">Act IV</p>
             <h2 class="text-3xl font-display">The Fall of Sainte-Mère-Église Cathedral</h2>
@@ -417,7 +413,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h3 class="font-display text-xl text-dnd-primary mb-4">The Twist: The Arcane Commander</h3>
         <div class="card border-dnd-secondary mb-6">
           <p class="text-dnd-text-muted leading-relaxed mb-4">
-            The Cathedral is commanded by a <a href="/enemies" class="text-theater-portals hover:text-dnd-primary transition-colors font-semibold">Conclave Warmagus</a>, responsible for
+            The Cathedral is commanded by a <a href="/golden-sword/enemies" class="text-theater-portals hover:text-dnd-primary transition-colors font-semibold">Conclave Warmagus</a>, responsible for
             battlefield coordination, arcane relay with Athkatla, and synchronization of ground and air forces.
           </p>
           <p class="text-dnd-text-muted leading-relaxed">
@@ -433,19 +429,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div class="card text-center p-4">
-            <span class="text-2xl block mb-2">🛡️</span>
             <p class="text-dnd-text text-sm font-display">Control</p>
           </div>
           <div class="card text-center p-4">
-            <span class="text-2xl block mb-2">💥</span>
             <p class="text-dnd-text text-sm font-display">Destruction</p>
           </div>
           <div class="card text-center p-4">
-            <span class="text-2xl block mb-2">🎭</span>
             <p class="text-dnd-text text-sm font-display">Deception</p>
           </div>
           <div class="card text-center p-4">
-            <span class="text-2xl block mb-2">👁️</span>
             <p class="text-dnd-text text-sm font-display">Dominion</p>
           </div>
         </div>
@@ -474,22 +466,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p class="text-dnd-primary font-display text-xl text-center">
           The Iron Conclave has not been destroyed — but its grip on Amn has been broken.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-16 bg-dnd-bg-secondary">
-    <div class="container-custom text-center">
-      <h2 class="text-2xl md:text-3xl font-display mb-4">
-        <span class="gold-gradient">Ready to Join the Fight?</span>
-      </h2>
-      <p class="text-dnd-text-muted mb-8 max-w-xl mx-auto">
-        Choose your theater and become part of this epic battle.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/signup" class="btn btn-primary">Sign Up Now</a>
-        <a href="/theaters" class="btn btn-secondary">Explore Theaters</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,17 @@
+{
+  "brand": "Legendary DnD",
+  "name": "The Siege of Esmelwatch",
+  "price": "$30",
+  "date": "2027, date to be announced",
+  "duration": "About 4 to 5 hours",
+  "venue": "Royal Canadian Legion, Coronation Branch 286",
+  "city": "Etobicoke, Toronto",
+  "email": "info@legendarydnd.ca",
+  "discord": "https://discord.gg/mV4ZThMVsb",
+  "instagram": "https://www.instagram.com/legendarydnd",
+  "included": [
+    { "title": "Your seat", "text": "A place at one of the four tables, with a Dungeon Master running your part of the battle." },
+    { "title": "A full meal", "text": "Catered pizza, snacks and sweets. You don't need to bring food." },
+    { "title": "Something to keep", "text": "Custom physical takeaways to add to your collection." }
+  ]
+}

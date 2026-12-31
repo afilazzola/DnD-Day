@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+---
+
+<BaseLayout
+  title="The Enemy"
+  description="High Forgemaster Blackmantle and the Iron Conclave: the army marching on Esmelwatch."
+>
+  <PageHeader
+    title="The Iron Conclave"
+    intro="Blackmantle lost a city last year. He spent the time since building an army to take it back."
+  />
+
+  <section class="pb-16">
+    <div class="container-custom divide-y divide-dnd-border border-t border-dnd-border">
+      <article class="grid sm:grid-cols-[14rem_1fr] md:grid-cols-[20rem_1fr] gap-6 md:gap-12 py-10 items-center">
+        <img src="/photos/blackmantle.webp" alt="Illustration of Blackmantle, a grey-skinned dwarf in black armour raising a burning hammer" width="800" height="1000" loading="lazy" class="photo" />
+        <div>
+          <h2 class="text-2xl md:text-3xl mb-4">High Forgemaster Tharûm Blackmantle</h2>
+          <div class="space-y-4 text-lg text-dnd-text-muted">
+            <p>
+              Blackmantle is a duergar warlord who treats war as engineering. He plans supply lines before
+              battles and would rather starve a city than storm it.
+            </p>
+            <p>
+              Losing Athkatla taught him that a handful of adventurers can undo years of planning. So this time
+              he invited them out into the open first.
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="grid sm:grid-cols-[14rem_1fr] md:grid-cols-[20rem_1fr] gap-6 md:gap-12 py-10 items-center">
+        <img src="/photos/duergar.webp" alt="Illustration of an armoured duergar warrior with an axe and lantern" width="800" height="1000" loading="lazy" class="photo" />
+        <div>
+          <h2 class="text-2xl md:text-3xl mb-4">The duergar</h2>
+          <p class="text-lg text-dnd-text-muted">
+            Grey dwarves from the Underdark and the core of the army. They are disciplined and patient, they see
+            in the dark, and they can grow to giant size or vanish from sight. They bring siege engines
+            powered by captive fire elementals, and sappers who know how stone breaks.
+          </p>
+        </div>
+      </article>
+      <article class="grid sm:grid-cols-[14rem_1fr] md:grid-cols-[20rem_1fr] gap-6 md:gap-12 py-10 items-center">
+        <img src="/photos/orcs.webp" alt="Illustration of an orc charging with an axe in each hand through a burning village" width="800" height="1000" loading="lazy" class="photo" />
+        <div>
+          <h2 class="text-2xl md:text-3xl mb-4">The orc war-clans</h2>
+          <p class="text-lg text-dnd-text-muted">
+            Fewer clans answer Blackmantle's call since the defeat at the cathedral. Those that do are here for
+            plunder and a second chance, and they will be first up the ladders.
+          </p>
+        </div>
+      </article>
+      <article class="grid sm:grid-cols-[14rem_1fr] md:grid-cols-[20rem_1fr] gap-4 sm:gap-6 md:gap-12 py-10">
+        <h2 class="text-2xl md:text-2xl">The spies</h2>
+        <p class="text-lg text-dnd-text-muted">
+          Blackmantle left people behind in Athkatla: clerks, guards, merchants. They wrote the reports that
+          drew you out. Some of them may have followed you to the fortress.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <h2 class="mb-4">You'll meet them on the table</h2>
+        <p class="text-lg text-dnd-text-muted mb-5">
+          Every enemy is a miniature, moved by a Dungeon Master who has been looking forward to it for months.
+        </p>
+        <a href="/golden-sword/enemies" class="link">Enemies from Part One, including the Warmagus</a>
+      </div>
+      <img src="/photos/miniatures.webp" alt="Painted miniatures lined up behind a Dungeon Master's screen" loading="lazy" class="photo" />
+    </div>
+  </section>
+</BaseLayout>

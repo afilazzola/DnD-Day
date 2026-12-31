@@ -1,376 +1,129 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const eventSchema = {
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "DnD Day - Operation Golden Sword",
-  "description": "A massive multi-table Dungeons & Dragons event featuring four theaters of war in an epic amphibious invasion campaign.",
-  "startDate": "2026-06-06T17:00:00-04:00",
-  "endDate": "2026-06-06T22:00:00-04:00",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "location": {
-    "@type": "Place",
-    "name": "Royal Canadian Legion - Coronation Branch 286",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Etobicoke",
-      "addressRegion": "ON",
-      "addressCountry": "CA"
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "DnD Day",
-    "url": "https://dndday.com"
-  },
-  "image": "https://dndday.com/images/og-image.jpg",
-  "url": "https://dndday.com/event",
-  "offers": {
-    "@type": "Offer",
-    "url": "https://dndday.com/signup",
-    "availability": "https://schema.org/InStock"
-  }
-};
+import PageHeader from "../components/PageHeader.astro";
+import Included from "../components/Included.astro";
+import event from "../data/event.json";
+
+// When the date is confirmed, add schema.org Event data here so it shows in Google's event listings.
+const facts = [
+  ["When", event.date],
+  ["Where", `${event.venue}, ${event.city}`],
+  ["Length", event.duration],
+  ["Price", `${event.price}, meal included`],
+];
+
+const schedule = [
+  ["Arrive", "Find your table, meet your group and get settled."],
+  ["Act I: The Open Plains", "The hunt for the raiders, the ambush, and the retreat to the fortress."],
+  ["Act II: The Siege", "Each table defends its part of Esmelwatch."],
+  ["Dinner", "Pizza, snacks and sweets. Compare notes with the other tables."],
+  ["Act III: The Inner Keep", "The outer defences fall and everyone makes a last stand inside."],
+  ["Wrap-up", "All four tables hear how the battle ended."],
+];
+
+const faq = [
+  ["I've never played D&D. Can I come?", "Yes. Tell us when you sign up and we'll help you make a character and learn the basics before the day. Your Dungeon Master will guide you through the rest."],
+  ["Do I need to bring a group?", "No. You can come alone, with a friend, or as a full table. We'll seat you."],
+  ["Did I need to play last year?", "No. Part Two starts fresh, and everything you need is on the story page. If you did play, you're welcome to bring the same character back."],
+  ["Is it scripted?", "No. The Dungeon Masters prepare the battle, and the players and the dice decide how it goes. The fortress can fall."],
+  ["What does a table's result change?", "If the Wall holds, fewer enemies reach the Keep. If East Keep falls, West Keep gets attacked from the side. A shared War Board in the room shows how the whole battle is going."],
+];
 ---
 
 <BaseLayout
-  title="Event Details - June 6, 2026 in Toronto"
-  description="Join DnD Day on June 6, 2026 at 5PM in Etobicoke, Toronto. A 4-5 hour multi-table D&D event featuring Operation Golden Sword."
+  title="Event details"
+  description="What happens at The Siege of Esmelwatch, what $30 includes, where it is, and answers for first-time players."
 >
-  <!-- Event Schema JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
-  <!-- Header -->
-  <section class="py-16 bg-dnd-bg-secondary">
-    <div class="container-custom text-center">
-      <p class="section-title">The Event</p>
-      <h1 class="text-4xl md:text-5xl font-display mb-4">
-        <span class="gold-gradient">Event Information</span>
-      </h1>
-      <p class="text-dnd-text-muted text-lg max-w-2xl mx-auto">
-        Everything you need to know about DnD Day - Operation Golden Sword.
-      </p>
-    </div>
-  </section>
+  <PageHeader
+    title="The Event"
+    intro="An evening of Dungeons & Dragons where four tables play one battle, at the same time, in the same room."
+  />
 
-  <!-- When & Where -->
-  <section class="py-16">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- When -->
-          <div class="card">
-            <div class="flex items-center gap-4 mb-6">
-              <span class="text-4xl">📅</span>
-              <h2 class="text-2xl font-display text-dnd-primary">When</h2>
+  <section class="pb-16">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <div>
+        <dl class="divide-y divide-dnd-border border-y border-dnd-border">
+          {facts.map(([term, text]) => (
+            <div class="grid grid-cols-[6rem_1fr] gap-4 py-4">
+              <dt class="font-display text-dnd-primary">{term}</dt>
+              <dd class="text-lg">{text}</dd>
             </div>
-
-            <div class="space-y-4">
-              <div>
-                <p
-                  class="text-dnd-text-muted text-sm uppercase tracking-wider mb-1"
-                >
-                  Date
-                </p>
-                <p class="text-dnd-text text-xl font-display">June 6th, 2026</p>
-                <p class="text-dnd-primary text-sm">(D-Day Anniversary)</p>
-              </div>
-
-              <div>
-                <p
-                  class="text-dnd-text-muted text-sm uppercase tracking-wider mb-1"
-                >
-                  Start Time
-                </p>
-                <p class="text-dnd-text text-xl font-display">5:00 PM</p>
-              </div>
-
-              <div>
-                <p
-                  class="text-dnd-text-muted text-sm uppercase tracking-wider mb-1"
-                >
-                  Duration
-                </p>
-                <p class="text-dnd-text text-xl font-display">~4-5 hours</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Where -->
-          <div class="card">
-            <div class="flex items-center gap-4 mb-6">
-              <span class="text-4xl">📍</span>
-              <h2 class="text-2xl font-display text-dnd-primary">Where</h2>
-            </div>
-
-            <div class="space-y-4">
-              <div>
-                <p
-                  class="text-dnd-text-muted text-sm uppercase tracking-wider mb-1"
-                >
-                  Location
-                </p>
-                <p class="text-dnd-text text-xl font-display">Royal Canadian Legion</p>
-                <p class="text-dnd-primary text-sm">Coronation Branch 286</p>
-              </div>
-
-              <div>
-                <p
-                  class="text-dnd-text-muted text-sm uppercase tracking-wider mb-1"
-                >
-                  Address
-                </p>
-                <p class="text-dnd-text-muted">Etobicoke, Toronto</p>
-              </div>
-
-              <!-- Embedded Map -->
-              <div class="rounded-lg overflow-hidden border border-dnd-border">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2884.8!2d-79.5578787!3d43.7259734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b308427e0b297%3A0xf206ce8602b90818!2sRCL%20CORONATION%20Branch%20286!5e0!3m2!1sen!2sca!4v1706700000000"
-                  width="100%"
-                  height="200"
-                  style="border:0;"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  class="w-full"
-                ></iframe>
-              </div>
-              <a
-                href="https://maps.app.goo.gl/WD56hj3nPPfjr5FD8"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-dnd-primary text-sm hover:underline inline-block mt-2"
-              >
-                Open in Google Maps →
-              </a>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
+        <a href="/signup" class="btn btn-primary mt-8">Get the date first</a>
       </div>
+      <img src="/photos/whole-room.webp" alt="The hall during last year's event, with every table in play" class="photo" />
     </div>
   </section>
 
-  <!-- Schedule -->
   <section class="py-16 bg-dnd-bg-secondary">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <p class="section-title">Timeline</p>
-          <h2 class="text-2xl md:text-3xl font-display">
-            <span class="gold-gradient">Event Schedule</span>
-          </h2>
-        </div>
+      <h2 class="mb-8">What {event.price} includes</h2>
+      <Included />
+    </div>
+  </section>
 
-        <div class="space-y-4">
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">🛖</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">Arrival & Setup</h3>
-                <span class="text-dnd-text-muted text-sm">~30 min</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                Arrive, set up your character, meet your party, and get settled
-                in.
-              </p>
-            </div>
-          </div>
+  <section class="py-16">
+    <div class="container-custom grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+      <div>
+        <h2 class="mb-4">How the evening runs</h2>
+        <p class="text-dnd-text-muted">Start time will be announced with the date.</p>
+      </div>
+      <ol class="border-l-2 border-dnd-primary/50 pl-6 space-y-6">
+        {schedule.map(([title, text]) => (
+          <li>
+            <h3 class="text-xl md:text-xl mb-1">{title}</h3>
+            <p class="text-dnd-text-muted">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">📜</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">Act I: Eve of War</h3>
-                <span class="text-dnd-text-muted text-sm">~1-1.5 hours</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                Preparation in Velen. Final shopping, war council briefing, and
-                deployment.
-              </p>
-            </div>
-          </div>
-
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">⚔️</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">
-                  Act II: The Iron Tide
-                </h3>
-                <span class="text-dnd-text-muted text-sm">~1.5-2 hours</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                The invasion begins. Beach landings, aerial combat, and infiltration behind enemy lines.
-              </p>
-            </div>
-          </div>
-
-          <div class="card flex items-start gap-4 opacity-75">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">🍕</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">Break / Food</h3>
-                <span class="text-dnd-text-muted text-sm">~30-45 min</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                Mid-event break for food and refreshments.
-              </p>
-            </div>
-          </div>
-
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">🌉</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">
-                  Act III: The Bridge
-                </h3>
-                <span class="text-dnd-text-muted text-sm">~1.5-2 hours</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                All four theaters converge on Pegasus Bridge. Disarm demolitions, block reinforcements, break through.
-              </p>
-            </div>
-          </div>
-
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">🔥</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">
-                  Act IV: Fall of Sainte-Mère-Église Cathedral
-                </h3>
-                <span class="text-dnd-text-muted text-sm">~1.5-2 hours</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                The final battle. All forces converge on the Cathedral.
-              </p>
-            </div>
-          </div>
-
-          <div class="card flex items-start gap-4">
-            <div class="text-center min-w-[60px]">
-              <span class="text-2xl">🎉</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-display text-dnd-text">Epilogue & Wrap-up</h3>
-                <span class="text-dnd-text-muted text-sm">~30 min</span>
-              </div>
-              <p class="text-dnd-text-muted text-sm">
-                The unified epilogue, awards, and celebration.
-              </p>
-            </div>
-          </div>
-        </div>
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+      <h2>Common questions</h2>
+      <div class="divide-y divide-dnd-border border-y border-dnd-border">
+        {faq.map(([q, a]) => (
+          <details class="py-4">
+            <summary class="cursor-pointer font-display text-lg">{q}</summary>
+            <p class="mt-3 text-dnd-text-muted max-w-2xl">{a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- What to Bring -->
-  <section class="py-16">
+  <section class="py-16" id="watching">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <img src="/photos/table-watching.webp" alt="A full table mid-game under the flags at the Legion hall" loading="lazy" class="photo aspect-[4/3]" />
+      <div>
+        <h2 class="mb-4">Coming to watch?</h2>
+        <p class="text-dnd-text-muted mb-4">
+          Spectators are welcome to wander between tables, cheer and groan. A few things help the players:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-dnd-text-muted marker:text-dnd-primary">
+          <li>Let them make their own decisions, good or bad. Please don't suggest tactics or correct rules.</li>
+          <li>Don't carry news between tables. Finding out is part of the game.</li>
+          <li>Give people room, and save questions for a break.</li>
+          <li>If a Dungeon Master asks you to help with something, go for it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <p class="section-title">Prepare</p>
-          <h2 class="text-2xl md:text-3xl font-display">
-            <span class="gold-gradient">What to Bring</span>
-          </h2>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-6">
-          <div class="card">
-            <h3 class="font-display text-dnd-primary mb-4">Required</h3>
-            <ul class="space-y-3">
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-primary">✓</span>
-                <span class="text-dnd-text-muted"
-                  >Character sheet (printed or digital)</span
-                >
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-primary">✓</span>
-                <span class="text-dnd-text-muted">Dice set</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-primary">✓</span>
-                <span class="text-dnd-text-muted">Pencil/pen and paper</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-primary">✓</span>
-                <span class="text-dnd-text-muted"
-                  >Good attitude and team spirit!</span
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="font-display text-dnd-primary mb-4">Recommended</h3>
-            <ul class="space-y-3">
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-text-muted">○</span>
-                <span class="text-dnd-text-muted"
-                  >Miniature for your character</span
-                >
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-text-muted">○</span>
-                <span class="text-dnd-text-muted">Snacks to share</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-text-muted">○</span>
-                <span class="text-dnd-text-muted">Water bottle</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dnd-text-muted">○</span>
-                <span class="text-dnd-text-muted">Phone charger</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card mt-8 bg-dnd-primary/10 border-dnd-primary">
-          <h3 class="font-display text-dnd-primary mb-3">
-            Character Requirements
-          </h3>
-          <p class="text-dnd-text-muted text-sm leading-relaxed">
-            <strong class="text-dnd-text">Level 7</strong> characters using official 5e content
-            (including Unearthed Arcana, Tasha's Cauldron of Everything, Tal'Dorei Campaign Setting, and Explorer's Guide to Wildemount).
-            Point buy is preferred for character creation.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CTA -->
-  <section class="py-16">
-    <div class="container-custom text-center">
-      <h2 class="text-2xl md:text-3xl font-display mb-4">
-        <span class="gold-gradient">Ready to Join?</span>
-      </h2>
-      <p class="text-dnd-text-muted mb-8 max-w-xl mx-auto">
-        Sign up now to secure your spot in Operation Golden Sword.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/signup" class="btn btn-primary">Sign Up Now</a>
-        <a href="/contact" class="btn btn-secondary">Questions? Contact Us</a>
-      </div>
+      <h2 class="mb-6">Getting there</h2>
+      <iframe
+        title="Map to Royal Canadian Legion Branch 286"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2884.8!2d-79.5578787!3d43.7259734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b308427e0b297%3A0xf206ce8602b90818!2sRCL%20CORONATION%20Branch%20286!5e0!3m2!1sen!2sca!4v1706700000000"
+        height="320"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full rounded border border-dnd-border"></iframe>
+      <a href="https://maps.app.goo.gl/WD56hj3nPPfjr5FD8" target="_blank" rel="noopener noreferrer" class="link inline-block mt-3">Open in Google Maps</a>
     </div>
   </section>
 </BaseLayout>

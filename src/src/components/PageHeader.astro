@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+}
+const { title, intro } = Astro.props;
+---
+
+<section class="torchlight pt-16 pb-10 md:pt-20">
+  <div class="container-custom">
+    <h1 class="max-w-3xl mb-5">{title}</h1>
+    {intro && <p class="text-xl text-dnd-text-muted max-w-2xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

@@ -6,8 +6,8 @@ interface Props {
 }
 
 const {
-  title = "Stay in the Loop",
-  description = "Get updates on event details, character requirements, and important announcements.",
+  title = "Hear when sign-up opens",
+  description = "We'll email you the date, and again when seats go on sale.",
   compact = false
 } = Astro.props;
 ---
@@ -15,9 +15,8 @@ const {
 <div class={compact ? "" : "text-center"}>
   {!compact && (
     <>
-      <p class="section-title">Newsletter</p>
       <h2 class="text-2xl md:text-3xl font-display mb-4">
-        <span class="gold-gradient">{title}</span>
+        {title}
       </h2>
       <p class="text-dnd-text-muted mb-6 max-w-md mx-auto">
         {description}
@@ -67,8 +66,8 @@ const {
     </div>
   </form>
 
-  <p class="text-dnd-text-muted text-xs mt-4 {compact ? '' : 'text-center'}">
-    We respect your privacy. Unsubscribe anytime.
+  <p class="text-dnd-text-muted text-sm mt-4">
+    Unsubscribe anytime.
   </p>
 </div>
 

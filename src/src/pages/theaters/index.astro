@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import StoryMap from "../../components/StoryMap.astro";
+import TheaterCard from "../../components/TheaterCard.astro";
+import data from "../../data/theaters.json";
+
+const [pass, wall, east, west] = data.theaters;
+---
+
+<BaseLayout
+  title="The Four Theaters"
+  description="The Mountain Pass, the Wall, East Keep and West Keep. Each table at The Siege of Esmelwatch defends one part of the fortress."
+>
+  <PageHeader
+    title="The Four Theaters"
+    intro="A theater is one part of the battle. Each table defends one from the start of the siege to the end, and you can ask for the one you'd like when you sign up."
+  />
+
+  <section class="pb-16">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <StoryMap name="esmelwatch" />
+      <div>
+      <div class="border-t border-dnd-border">
+        <TheaterCard theater={pass} />
+        <TheaterCard theater={wall} />
+      </div>
+      <div class="border-t border-dnd-border pt-6 mt-4">
+        <h2 class="text-2xl md:text-2xl mb-2">The main gate and keep</h2>
+        <p class="text-dnd-text-muted max-w-2xl">
+          Two tables share this one. They defend opposite sides of the same gate, and neither can hold it alone.
+        </p>
+        <TheaterCard theater={east} />
+        <TheaterCard theater={west} />
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom">
+      <h2 class="mb-4">How they affect each other</h2>
+      <p class="text-lg text-dnd-text-muted max-w-2xl mb-8">
+        Results are shared between acts, so what happens at your table changes what the others face next.
+      </p>
+      <div class="divide-y divide-dnd-border border-y border-dnd-border">
+        {data.theaters.map((t) => (
+          <div class="grid md:grid-cols-[14rem_1fr_1fr] gap-x-10 gap-y-2 py-5">
+            <h3 class="text-xl md:text-xl">{t.name}</h3>
+            <p class="text-dnd-text-muted"><span class="text-dnd-primary">Holds:</span> {t.win}</p>
+            <p class="text-dnd-text-muted"><span class="text-dnd-primary">Falls:</span> {t.lose}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

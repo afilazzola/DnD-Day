@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import StoryMap from "../components/StoryMap.astro";
+import TheaterCard from "../components/TheaterCard.astro";
+import data from "../data/theaters.json";
+---
+
+<BaseLayout
+  title="The Story"
+  description="A year after Athkatla was freed, Blackmantle returns with an army. The story of The Siege of Esmelwatch in three acts."
+>
+  <PageHeader
+    title="The Siege of Esmelwatch"
+    intro="Set in the Forgotten Realms, in the kingdom of Amn, one year after the fall of the cathedral."
+  />
+
+  <section class="pb-16">
+    <div class="container-custom mb-12">
+      <img src="/photos/athkatla.webp" alt="Illustration of the city of Athkatla on its hill, seen from the sea" width="1400" height="700" class="photo" />
+    </div>
+    <div class="container-custom grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16">
+      <div class="space-y-5 text-lg text-dnd-text-muted max-w-2xl">
+        <p>
+          Last year the adventurers landed on the coast of Amn, broke the Warmagus and took the cathedral
+          that held the occupation together. Then they marched on Athkatla to finish it.
+        </p>
+        <p>
+          The city was theirs, but the command hall was empty. High Forgemaster Tharûm Blackmantle had
+          already gone, and the only people he left behind were spies. Nobody knew how many, or who.
+        </p>
+        <p>
+          A year of uneasy peace followed. Then farms began to burn between Athkatla and Lake Esmel. The
+          reports all said the same thing: a few bands of duergar, the grey dwarves of the Underdark,
+          raiding villages and moving on. With spies in every hall, the ruling council turned to the only people
+          it still trusted.
+        </p>
+        <p class="text-dnd-text">The reports were false. Blackmantle's spies had written them.</p>
+      </div>
+      <aside class="border-t-2 border-dnd-primary pt-5 self-start">
+        <h2 class="text-xl md:text-xl mb-3">New here?</h2>
+        <p class="text-dnd-text-muted mb-4">
+          That's all the background you need. If you'd like the full version, you can still read the first
+          campaign.
+        </p>
+        <a href="/golden-sword" class="link">Part One: Operation Golden Sword</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-center">
+      <StoryMap name="amn" />
+      <div>
+        <h2 class="mb-6">How the trap closes</h2>
+        <ol class="space-y-5 text-lg text-dnd-text-muted">
+          {[
+            "You ride out from Athkatla along the lake road to deal with a few raiders.",
+            "Out on the open plains, Blackmantle's army is waiting for you.",
+            "You fight your way back to Esmelwatch, the nearest place with walls.",
+          ].map((step, i) => (
+            <li class="flex gap-4">
+              <span class="font-display text-2xl leading-snug text-dnd-primary">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-custom">
+      <h2 class="mb-10">Three acts</h2>
+      <ol class="space-y-10">
+        {data.acts.map((act) => (
+          <li class="grid md:grid-cols-[8rem_1fr] gap-2 md:gap-8 border-t border-dnd-border pt-6">
+            <p class="font-display text-2xl text-dnd-primary">{act.number}</p>
+            <div>
+              <h3 class="mb-3">{act.title}</h3>
+              <p class="text-lg text-dnd-text-muted max-w-2xl">{act.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <StoryMap name="esmelwatch" />
+      <div>
+        <h2 class="mb-5">Esmelwatch</h2>
+        <div class="space-y-4 text-lg text-dnd-text-muted">
+          <p>
+            The fortress stands against the mountains near Athkatla. It was built to watch the lake road and
+            has not been fully manned in a generation.
+          </p>
+          <p>
+            A pass cuts through the mountains on the west side. Next to it, a long wall shields the courtyard.
+            The keep stands at the east end, with the main gate between its two sides. All of it has to be
+            held, and there are barely enough people to try.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-custom">
+      <h2 class="mb-6">Who holds what</h2>
+      <div class="grid md:grid-cols-2 gap-x-16">
+        {data.theaters.map((theater) => <TheaterCard theater={theater} />)}
+      </div>
+      <p class="mt-6"><a href="/enemies" class="link">Meet the enemy</a></p>
+    </div>
+  </section>
+</BaseLayout>

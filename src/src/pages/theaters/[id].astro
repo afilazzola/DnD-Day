@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TheaterIcon from "../../components/TheaterIcon.astro";
+import data from "../../data/theaters.json";
+
+export function getStaticPaths() {
+  return data.theaters.map((theater) => ({ params: { id: theater.id }, props: { theater } }));
+}
+
+const { theater } = Astro.props;
+const others = data.theaters.filter((t) => t.id !== theater.id);
+const pair = data.theaters.find((t) => t.id === theater.pair);
+
+const colors: Record<string, string> = {
+  pass: "text-theater-pass",
+  wall: "text-theater-wall",
+  east: "text-theater-east",
+  west: "text-theater-west",
+};
+---
+
+<BaseLayout title={theater.name} description={`${theater.short} One of four theaters in The Siege of Esmelwatch.`}>
+  <section class="torchlight pt-12 pb-12">
+    <div class="container-custom">
+      <a href="/theaters" class="link">All four theaters</a>
+      <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 mt-8">
+        <TheaterIcon id={theater.id} class={`w-24 h-24 md:w-32 md:h-32 shrink-0 ${colors[theater.color]}`} />
+        <div>
+          <h1 class="mb-4">{theater.name}</h1>
+          <p class="text-xl text-dnd-text-muted max-w-2xl">{theater.short}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-dnd-bg-secondary">
+    <div class="container-custom grid md:grid-cols-2 gap-10 md:gap-16">
+      <div>
+        <h2 class="text-2xl md:text-2xl mb-3">Act II: The Siege</h2>
+        <p class="text-lg text-dnd-text-muted">{theater.actII}</p>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-2xl mb-3">Act III: The Inner Keep</h2>
+        <p class="text-lg text-dnd-text-muted">{theater.actIII}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-custom">
+      <dl class="grid md:grid-cols-3 gap-8 md:gap-12">
+        <div><dt class="font-display text-lg text-dnd-primary mb-2">What it plays like</dt><dd class="text-dnd-text-muted">{theater.style}</dd></div>
+        <div><dt class="font-display text-lg text-dnd-primary mb-2">If you hold</dt><dd class="text-dnd-text-muted">{theater.win}</dd></div>
+        <div><dt class="font-display text-lg text-dnd-primary mb-2">If you fall</dt><dd class="text-dnd-text-muted">{theater.lose}</dd></div>
+      </dl>
+      {pair && (
+        <p class="mt-10 text-lg">
+          Coming with a big group? Take this and <a href={`/theaters/${pair.id}`} class="link">{pair.name}</a> together.
+        </p>
+      )}
+      <p class="mt-10 pt-6 border-t border-dnd-border flex flex-wrap gap-x-6 gap-y-2">
+        <span class="text-dnd-text-muted">Other theaters:</span>
+        {others.map((t) => <a href={`/theaters/${t.id}`} class="link">{t.name}</a>)}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

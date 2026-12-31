@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import StoryMap from "../components/StoryMap.astro";
+
+const photos = [
+  ["ruins", "The cathedral ruin during the final battle. Carved stone walls, loose pews and a winged monster in purple."],
+  ["watchtower", "The watchtower on its hill, with the village beside it."],
+  ["dm-airships", "Airships and floating platforms over a painted sky."],
+  ["miniatures", "Part of the enemy army, waiting behind the screen."],
+];
+---
+
+<BaseLayout
+  title="The Terrain"
+  description="We're building a stone fortress that is 14' long and 4' wide. See the plan, and what we made last year."
+>
+  <PageHeader
+    title="The Terrain"
+    intro="We're building a fortress that is 14' long and 4' wide."
+  />
+
+  <section class="pb-16">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <StoryMap name="esmelwatch" />
+      <div>
+        <h2 class="mb-5">Building Esmelwatch</h2>
+        <div class="space-y-4 text-lg text-dnd-text-muted">
+          <p>
+            The new fortress is modular and built at 1/45 scale, so a person stands a little under two inches tall.
+          </p>
+          <p>
+            Each table plays on its own part: the mountain pass, the outer wall, or one side of the keep. For
+            Act III, the inner levels open up and the fight moves inside.
+          </p>
+          <p>We'll post photos here as the pieces come together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom">
+      <h2 class="mb-3">What we built last year</h2>
+      <p class="text-lg text-dnd-text-muted mb-8 max-w-2xl">Photographed at the table, June 2026.</p>
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-10">
+        <figure class="md:col-span-2">
+          <img src="/photos/terrain-table.webp" alt="Timbered houses, airships, a windmill tower, catapults and a stone portal laid out on two tables" loading="lazy" class="photo" />
+          <figcaption class="mt-3 text-dnd-text-muted">Most of the collection in one place, after the last battle.</figcaption>
+        </figure>
+        {photos.map(([name, caption]) => (
+          <figure>
+            <img src={`/photos/${name}.webp`} alt={caption} loading="lazy" class="photo aspect-[3/2]" />
+            <figcaption class="mt-3 text-dnd-text-muted">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+        <a href="/gallery" class="link">More photos from the day</a>
+        <a href="/golden-sword/terrain" class="link">Part One terrain page</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-custom">
+      <h2 class="mb-4">Your miniature</h2>
+      <p class="max-w-2xl text-lg text-dnd-text-muted">
+        Bring a figure for your character if you have one. If you don't, <a href="/contact" class="link">let us know</a> and
+        we'll find one from our collection that suits them.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

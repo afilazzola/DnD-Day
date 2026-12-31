@@ -1,0 +1,12 @@
+---
+import event from "../data/event.json";
+---
+
+<dl class="grid sm:grid-cols-3 gap-x-10 gap-y-6">
+  {event.included.map((item) => (
+    <div class="border-t border-dnd-border pt-4">
+      <dt class="font-display text-lg text-dnd-text mb-1">{item.title}</dt>
+      <dd class="text-dnd-text-muted">{item.text}</dd>
+    </div>
+  ))}
+</dl>
