@@ -11,6 +11,7 @@
   {
     "title": "The Story",
     "links": [
+      ["/lore", "The story so far"],
       ["/story", "The siege"],
       ["/theaters", "The four theaters"],
       ["/enemies", "The enemy"],

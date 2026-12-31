@@ -28,6 +28,7 @@ npm run preview  # Preview built site locally
 - `src/src/data/theaters.json` - Acts and theaters for Part Two (`golden-sword.json` is Part One)
 - `src/src/styles/global.css` - Stone texture, Tailwind directives and shared classes
 - `src/scripts/build-photos.mjs` - Regenerates `public/photos/`, gallery thumbnails, illustrations, transparent logo and share image (`node scripts/build-photos.mjs`)
+- `src/scripts/build-lore.mjs` - Draws the ink-on-parchment pictures for `/lore` in `public/lore/` (needs Chrome; pass scene names to redraw only those)
 - `src/scripts/build-maps.mjs` - Draws the two story maps in `public/maps/` (needs Chrome; edit labels and positions in the script)
 
 **Routing:** File structure maps to URLs (e.g., `pages/theaters/[id].astro` → `/theaters/the-wall`). Old URLs are redirected in `astro.config.mjs`.
@@ -54,7 +55,7 @@ Legendary DnD runs multi-table D&D events. The current event is "The Siege of Es
 
 ## Content Style
 
-- Plain language for people new to D&D. No emoji. Avoid AI-sounding copy.
+- Plain language for people new to D&D. No emoji. Avoid AI-sounding copy. The exception is `/lore`, which is written as a traditional fantasy chronicle.
 - Prefer real event photos. The only AI art outside the archive is the hero banner, the Athkatla city view and the enemy portraits. Several terrain pictures in `public/images/` are AI-edited, so keep them in the archive.
 - The live domain is https://legendarydnd.ca. The fortress is 14' long and 4' wide.
 - No Tolkien names or phrases (Hornburg, Helm's Deep, Deeping Wall).
