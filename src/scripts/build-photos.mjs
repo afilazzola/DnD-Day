@@ -34,6 +34,9 @@ const art = {
   'orcs': ['Orc_War-Clans', 800, 1000, 'centre'],
 };
 
+// Photos of the Alandor Keep model. The model is real, the landscape around it was added.
+const build = ['alandor-keep-build.jpg', 'alandor-keep-gate.png'];
+
 async function load([id, brightness, crop]) {
   const input = await sharp(`${GALLERY}/${id}.jpg`).rotate().toBuffer();
   let img = sharp(input);
@@ -55,6 +58,9 @@ await Promise.all([
   ),
   ...Object.entries(art).map(([name, [file, width, height, position]]) =>
     sharp(`public/images/${file}.jpg`).resize(width, height, { fit: 'cover', position }).webp({ quality: 80 }).toFile(`${OUT}/${name}.webp`)
+  ),
+  ...build.map((file) =>
+    sharp(`public/images/${file}`).webp({ quality: 84 }).toFile(`${OUT}/${file.replace(/\.\w+$/, '.webp')}`)
   ),
   ...fs.readdirSync(GALLERY).map((file) =>
     sharp(`${GALLERY}/${file}`).rotate().resize(480, 480, { fit: 'cover' }).webp({ quality: 72 })

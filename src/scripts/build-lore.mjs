@@ -134,7 +134,7 @@ function plains() {
   o += land([[-60, 850], [240, 740], [480, 680], [600, 668], [740, 680], [980, 740], [1260, 850]], 7, INK);
   return page(o + person(428, 700, 1.75, 'ranger') + person(550, 684, 1.8, 'knight') + person(672, 684, 1.75, 'mage') + person(790, 700, 1.7, 'dwarf'));
 }
-function esmelwatch() {
+function alandorKeep() {
   seed = 7;
   let o = disc(400, 260, 120) + peak(330, 700, 300, 420) + peak(600, 700, 280, 340) + peak(1120, 700, 240, 330) + peak(70, 700, 190, 500, MID, '#6b5238');
   o += line('M206 470L222 530L196 590L226 660L200 710', 15, PAPER);
@@ -145,7 +145,7 @@ function esmelwatch() {
   return page(o + host(775, 40, 42));
 }
 
-const scenes = { landing, bridge, cathedral, athkatla, farms, plains, esmelwatch };
+const scenes = { landing, bridge, cathedral, athkatla, farms, plains, 'alandor-keep': alandorKeep };
 const wanted = process.argv.slice(2);
 fs.mkdirSync('public/lore', { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lore-'));

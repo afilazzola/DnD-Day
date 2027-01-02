@@ -51,11 +51,11 @@ AWS Amplify auto-deploys from main branch. Config in `amplify.yml`:
 
 ## Campaign Context
 
-Legendary DnD runs multi-table D&D events. The current event is "The Siege of Esmelwatch" (Part Two), a 3-act fortress defence with 4 theaters: Mountain Pass, The Wall, East Keep and West Keep. Lore is in `siege-of-esmelwatch.md`. Part One, "Operation Golden Sword", is in `story-outline.md` and `enemies-guide.md`.
+Legendary DnD runs multi-table D&D events. The current event is "The Siege of Alandor Keep" (Part Two), a 3-act fortress defence with 4 theaters: Mountain Pass, The Wall, East Keep and West Keep. The fortress is beside Athkatla, across from the Alandor River. Lore is in `siege-of-alandor-keep.md`. Part One, "Operation Golden Sword", is in `story-outline.md` and `enemies-guide.md`.
 
 ## Content Style
 
 - Plain language for people new to D&D. No emoji. Avoid AI-sounding copy. The exception is `/lore`, which is written as a traditional fantasy chronicle.
-- Prefer real event photos. The only AI art outside the archive is the hero banner, the Athkatla city view and the enemy portraits. Several terrain pictures in `public/images/` are AI-edited, so keep them in the archive.
-- The live domain is https://legendarydnd.ca. The fortress is 14' long and 4' wide.
+- Prefer real event photos. The only AI art outside the archive is the hero banner, the Athkatla city view and the enemy portraits. The two `alandor-keep-*` photos show the real model with an added landscape, so say so in the caption. Several terrain pictures in `public/images/` are AI-edited, so keep them in the archive.
+- The live domain is https://legendarydnd.ca. The fortress model is about 14' wide, 6' deep and 3' tall, with a mountain backdrop about 5' tall planned. Don't state size records as fact.
 - No Tolkien names or phrases (Hornburg, Helm's Deep, Deeping Wall).

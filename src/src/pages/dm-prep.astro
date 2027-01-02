@@ -15,7 +15,7 @@ const track = [
 
 <BaseLayout
   title="For Dungeon Masters"
-  description="How to prepare and run a table at The Siege of Esmelwatch, and how the War Board links all four."
+  description="How to prepare and run a table at The Siege of Alandor Keep, and how the War Board links all four."
 >
   <PageHeader
     title="For Dungeon Masters"
@@ -30,7 +30,7 @@ const track = [
           <h3 class="text-xl md:text-xl">Act I: The Open Plains</h3>
           <p class="text-dnd-text-muted">
             Every table starts with a small, winnable hunt for raiders. Let the evidence pile up that something is
-            wrong, then reveal the army. The act ends with the retreat to Esmelwatch. The fight can't be won
+            wrong, then reveal the army. The act ends with the retreat to Alandor Keep. The fight can't be won
             in the open, so make running feel like the smart choice.
           </p>
         </div>
@@ -45,6 +45,26 @@ const track = [
           <ul class="text-dnd-text-muted space-y-3">
             {data.theaters.map((t) => <li><strong class="text-dnd-text">{t.name}.</strong> {t.actIII}</li>)}
           </ul>
+        </div>
+        <div class="grid md:grid-cols-[14rem_1fr] gap-2 md:gap-8 py-5">
+          <h3 class="text-xl md:text-xl">The last fight</h3>
+          <div class="text-dnd-text-muted space-y-3">
+            <p>
+              Act III ends in one boss fight with two phases. First, Blackmantle becomes a giant and every table
+              fights a different part of him. You stay at your own table.
+            </p>
+            <ul class="space-y-3">
+              {data.theaters.map((t) => <li><strong class="text-dnd-text">{t.name}.</strong> Fights {t.finale.part}. {t.finale.effect}</li>)}
+            </ul>
+            <p>
+              If a table wipes or runs out of time, Blackmantle keeps that part's power and its remaining hit points
+              carry into the second phase. Characters who die stay in play as spirits.
+            </p>
+            <p>
+              Then Blackmantle fights as himself at one table. Each table sends champions, and everyone else
+              supports them from around it. Hit points, timing and stat blocks will be sent to DMs when they're final.
+            </p>
+          </div>
         </div>
       </div>
     </div>

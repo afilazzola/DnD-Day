@@ -8,10 +8,10 @@ import data from "../data/theaters.json";
 
 <BaseLayout
   title="The Story"
-  description="A year after Athkatla was freed, Blackmantle returns with an army. The story of The Siege of Esmelwatch in three acts."
+  description="A year after Athkatla was freed, Blackmantle returns with an army. The story of The Siege of Alandor Keep in three acts."
 >
   <PageHeader
-    title="The Siege of Esmelwatch"
+    title="The Siege of Alandor Keep"
     intro="Set in the Forgotten Realms, in the kingdom of Amn, one year after the fall of the cathedral."
   />
 
@@ -57,7 +57,7 @@ import data from "../data/theaters.json";
           {[
             "You ride out from Athkatla along the lake road to deal with a few raiders.",
             "Out on the open plains, Blackmantle's army is waiting for you.",
-            "You fight your way back to Esmelwatch, the nearest place with walls.",
+            "You fight your way back to Alandor Keep, the nearest place with walls.",
           ].map((step, i) => (
             <li class="flex gap-4">
               <span class="font-display text-2xl leading-snug text-dnd-primary">{i + 1}</span>
@@ -88,13 +88,13 @@ import data from "../data/theaters.json";
 
   <section class="py-16 bg-dnd-bg-secondary">
     <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-      <StoryMap name="esmelwatch" />
+      <StoryMap name="alandor-keep" />
       <div>
-        <h2 class="mb-5">Esmelwatch</h2>
+        <h2 class="mb-5">Alandor Keep</h2>
         <div class="space-y-4 text-lg text-dnd-text-muted">
           <p>
-            The fortress stands against the mountains near Athkatla. It was built to watch the lake road and
-            has not been fully manned in a generation.
+            The fortress stands against the mountains beside Athkatla, across the plain from the Alandor River.
+            It was built to watch the river and the lake road, and has not been fully manned in a generation.
           </p>
           <p>
             A pass cuts through the mountains on the west side. Next to it, a long wall shields the courtyard.
@@ -113,6 +113,36 @@ import data from "../data/theaters.json";
         {data.theaters.map((theater) => <TheaterCard theater={theater} />)}
       </div>
       <p class="mt-6"><a href="/enemies" class="link">Meet the enemy</a></p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary scroll-mt-16" id="last-fight">
+    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16">
+      <div>
+        <h2 class="mb-5">The last fight</h2>
+        <div class="space-y-4 text-lg text-dnd-text-muted">
+          <p>
+            Blackmantle has made a pact, and everyone who dies in the siege feeds it. As the defenders fall
+            back to the inner keep, he turns to living metal and bursts through the roof as a giant.
+          </p>
+          <p>
+            All four tables fight the same giant at the same time, each from its own part of the fortress.
+            When one table breaks its part of him, he gets weaker for everyone.
+          </p>
+          <p>
+            If your character dies here, you keep playing as a spirit. When the giant falls, every table sends
+            champions to face Blackmantle himself, and everyone else gathers around that table to help them.
+          </p>
+        </div>
+      </div>
+      <dl class="divide-y divide-dnd-border border-y border-dnd-border self-start">
+        {data.theaters.map((t) => (
+          <div class="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-1 py-4">
+            <dt class="font-display text-lg text-dnd-primary">{t.name}</dt>
+            <dd class="text-dnd-text-muted">Fights {t.finale.part}. {t.finale.effect}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 </BaseLayout>

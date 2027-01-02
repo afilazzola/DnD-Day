@@ -1,4 +1,4 @@
-# The Siege of Esmelwatch
+# The Siege of Alandor Keep
 
 Part Two of the Legendary DnD campaign. Part One is in `story-outline.md`.
 
@@ -9,7 +9,7 @@ Part Two of the Legendary DnD campaign. Part One is in `story-outline.md`.
 - Farms and villages between Athkatla and Lake Esmel are being raided. Reports blame a few small bands of duergar.
 - The ruling council of Amn calls on the adventurers, the only people it trusts.
 - It is a trap. Blackmantle's spies wrote the reports, and an army of thousands is waiting.
-- Esmelwatch is the old mountain fortress beside Athkatla.
+- Alandor Keep is the old mountain fortress beside Athkatla, across the plain from the Alandor River.
 
 ## Acts
 
@@ -19,11 +19,19 @@ All four tables ride out to stop a few duergar raiders between Athkatla and Lake
 
 ### Act II: The Siege
 
-The gates close and the army arrives. Each table takes a different part of Esmelwatch and tries to hold it.
+The gates close and the army arrives. Each table takes a different part of Alandor Keep and tries to hold it.
 
 ### Act III: The Inner Keep
 
-The outer defences give way. Every table falls back to an inner level of the fortress for the last stand.
+The outer defences give way and every table falls back to an inner level of the fortress. Then Blackmantle breaks in as a giant of living metal, and all four tables fight him at once.
+
+**The last fight:**
+
+- Blackmantle has made a pact. Everyone who dies in the siege feeds it, and their souls fill four soul stones.
+- He drains the stones, turns to living metal and bursts through the roof as a giant.
+- Each table fights one part of him from its own theater: legs (Mountain Pass), chest and furnace (The Wall), shield arm (West Keep), hammer arm (East Keep). Breaking a part weakens him for everyone.
+- Characters who die keep playing as spirits.
+- When the giant falls, champions from every table face Blackmantle himself at one table, with everyone else in support.
 
 ## Layout
 
@@ -38,14 +46,14 @@ East Keep and West Keep are a pair: two tables defending two sides of one gate a
 - **Act II:** A single road runs through the mountains just west of the wall. It is narrow enough for a small company to hold against a much larger force, as long as nobody finds a way around you.
 - **Act III:** When the road is lost, the fight moves underground into the tunnels and caves that connect the pass to the courtyard. Duergar are at home in the dark.
 - **If it holds:** The defenders inside the fortress only have to fight in one direction.
-- **If it falls:** Enemy troops come out behind the Wall and the Keep.
+- **If it falls:** Enemy troops come out behind the other three tables.
 
 ### The Wall
 
 - **Act II:** The outer wall takes the first and heaviest assault. Push back ladders, break siege engines, and decide which sections are worth saving.
 - **Act III:** Once the wall is breached, you fight through the courtyard behind it, buying time for everyone still falling back.
-- **If it holds:** Fewer enemies and siege engines reach the Keep.
-- **If it falls:** The army pours into the courtyard, and both sides of the Keep feel it.
+- **If it holds:** Fewer enemies and siege engines reach East and West Keep.
+- **If it falls:** The army pours into the courtyard, and East and West Keep both feel it.
 
 ### East Keep
 

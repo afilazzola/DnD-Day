@@ -1,0 +1,55 @@
+---
+// Front view of the Alandor Keep model on its tables, drawn to scale: 50 units = 1 foot.
+// The floor is y=430 and the tabletop is y=305 (2'6" high).
+const crenels = (x: number, y: number, width: number) => {
+  const n = Math.floor(width / 10);
+  const step = width / n;
+  let d = `M${x} ${y + 8}`;
+  for (let i = 0; i < n; i++) d += i % 2 ? `V${y + 6}h${step}` : `V${y}h${step}`;
+  return `${d}V${y + 8}Z`;
+};
+---
+
+<svg viewBox="0 0 960 500" role="img" aria-labelledby="scale-title" class="w-full h-auto font-display">
+  <title id="scale-title">Drawing to scale: a person 5 feet 8 inches tall beside the model. The model is 14 feet wide and 3 feet tall on a table, with a planned mountain backdrop 5 feet tall behind it.</title>
+
+  <!-- Planned backdrop -->
+  <path
+    d="M190 305V190L235 140L275 165L330 95L375 130L430 75L490 125L545 90L610 55L665 100L715 70L775 115L830 85L890 150V305Z"
+    class="fill-dnd-border/40 stroke-dnd-text-muted" stroke-width="2" stroke-dasharray="7 6" stroke-linejoin="round"></path>
+
+  <!-- Model: the pass, the wall, then the keep and its gate -->
+  <g class="fill-dnd-text-muted">
+    <path d="M190 305L215 262L300 245V305Z"></path>
+    <path d="M300 305V250H520L570 225V305Z"></path>
+    <path d={crenels(300, 243, 220)}></path>
+    <path d="M565 305V205H890V305Z"></path>
+    <path d={crenels(565, 198, 325)}></path>
+    <path d="M635 205V175H820V205Z"></path>
+    <path d={crenels(635, 168, 185)}></path>
+    <path d="M655 170V155H695V170ZM760 170V155H800V170Z"></path>
+  </g>
+  <path d="M735 305V268a17 19 0 0 1 34 0V305Z" class="fill-dnd-bg"></path>
+
+  <!-- Tables and floor -->
+  <path d="M180 305H900V313H180ZM200 313h8V430h-8ZM424 313h8V430h-8ZM648 313h8V430h-8ZM872 313h8V430h-8Z" class="fill-dnd-border"></path>
+  <path d="M30 430H930" class="stroke-dnd-border" stroke-width="3"></path>
+
+  <!-- Person, 5'8" -->
+  <g class="fill-dnd-primary">
+    <circle cx="95" cy="166" r="19"></circle>
+    <path d="M95 190c-24 0-33 10-33 30v78c0 11 14 11 14 0v-62h3v186c0 11 15 11 15 0V315h2v107c0 11 15 11 15 0V236h3v62c0 11 14 11 14 0v-78c0-20-9-30-33-30Z"></path>
+  </g>
+
+  <!-- Measurements -->
+  <g class="stroke-dnd-primary" stroke-width="2" fill="none">
+    <path d="M190 458H890M190 449v18M890 449v18"></path>
+    <path d="M912 155V305M904 155h16M904 305h16"></path>
+  </g>
+  <g class="fill-dnd-text" font-size="28" text-anchor="middle">
+    <text x="540" y="493">14' wide</text>
+    <text x="940" y="240">3'</text>
+    <text x="95" y="132">5'8"</text>
+    <text x="520" y="38">Planned backdrop, 5'</text>
+  </g>
+</svg>

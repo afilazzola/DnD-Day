@@ -130,7 +130,7 @@ function region() {
   for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) city.push(house(278 + i * 21 + jit(5) + (r % 2) * 8, 402 + r * 17 + jit(3), 19));
   o += `<path d="M318 392a28 30 0 0 1 56 0Z" fill="#c79a3f" stroke="${INK}" stroke-width="2"/>` + line('M346 362v-16', 2.5) + byDepth(city);
   o += shape('M268 492V466H420V492Z', '#cdbb95') + line('M268 466H420', 6, INK, 'stroke-dasharray="7 6"') + [262, 332, 404].map((x) => tower(x, 498, 22, 46)).join('');
-  // Esmelwatch
+  // Alandor Keep
   o += shape('M438 300V268H560V300Z', '#cdbb95') + line('M438 268H560', 7, INK, 'stroke-dasharray="8 7"') + tower(424, 304, 26, 50);
   o += tower(562, 262, 34, 96, '#c2b08b') + tower(628, 262, 34, 96, '#c2b08b') + tower(588, 262, 48, 72) + shape('M556 302V246H668V302Z', '#cdbb95') + line('M556 246H668', 7, INK, 'stroke-dasharray="8 7"') + tower(542, 308, 28, 78) + tower(654, 308, 28, 78) + shape('M599 302V284a13 14 0 0 1 26 0V302Z', INK, 1);
   o += line('M579 166v-26', 2.5) + `<path d="M579 140l26 8l-26 9Z" fill="#2f4b66"/>` + line('M645 166v-26', 2.5) + `<path d="M645 140l26 8l-26 9Z" fill="#2f4b66"/>`;
@@ -139,7 +139,7 @@ function region() {
   o += arrow([[705, 462], [740, 405], [738, 350], [698, 312]], '#2f4b66', 7, '16 13');
   o += arrow([[800, 625], [775, 585], [732, 545]], RED, 10) + arrow([[712, 632], [682, 600], [672, 556]], RED, 10);
   o += compass(130, 165, 62);
-  o += label(345, 540, 'Athkatla', 44) + label(552, 372, 'Esmelwatch', 44) + label(942, 532, 'Lake Esmel', 36, { halo: WATER }) + label(860, 288, 'Cloud Peaks', 34, { weight: 600 }) + label(935, 852, 'Small Teeth', 34, { weight: 600 });
+  o += label(345, 540, 'Athkatla', 44) + label(545, 368, 'Alandor Keep', 38) + label(942, 532, 'Lake Esmel', 36, { halo: WATER }) + label(560, 704, 'Alandor River', 30, { weight: 600 }) + label(860, 288, 'Cloud Peaks', 34, { weight: 600 }) + label(935, 852, 'Small Teeth', 34, { weight: 600 });
   o += label(1025, 668, 'Blackmantle’s', 32, { fill: RED }) + label(1025, 702, 'army', 32, { fill: RED });
   o += label(128, 560, 'Sea of', 34, { halo: WATER, weight: 600 }) + label(128, 598, 'Swords', 34, { halo: WATER, weight: 600 });
   o += marker(486, 418, 1) + marker(690, 505, 2) + marker(742, 384, 3);
@@ -204,7 +204,7 @@ function fortress() {
 
 fs.mkdirSync('public/maps', { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'maps-'));
-for (const [name, html] of Object.entries({ amn: region(), esmelwatch: fortress() })) {
+for (const [name, html] of Object.entries({ amn: region(), 'alandor-keep': fortress() })) {
   const src = path.join(tmp, `${name}.html`), png = path.join(tmp, `${name}.png`);
   fs.writeFileSync(src, html);
   execFileSync(CHROME, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=2', `--window-size=${W},${H}`, '--virtual-time-budget=8000', `--user-data-dir=${path.join(tmp, 'profile')}`, `--screenshot=${png}`, pathToFileURL(src).href], { stdio: 'ignore' });

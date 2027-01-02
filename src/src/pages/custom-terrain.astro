@@ -2,6 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import StoryMap from "../components/StoryMap.astro";
+import ScaleDrawing from "../components/ScaleDrawing.astro";
+
+const size = [
+  ["14'", "wide, with all four sections together"],
+  ["6'", "deep from front to back, approximately"],
+  ["3'", "tall at the top of the keep, so far"],
+  ["5'", "tall mountain backdrop, still to be built"],
+];
 
 const photos = [
   ["ruins", "The cathedral ruin during the final battle. Carved stone walls, loose pews and a winged monster in purple."],
@@ -13,27 +21,96 @@ const photos = [
 
 <BaseLayout
   title="The Terrain"
-  description="We're building a stone fortress that is 14' long and 4' wide. See the plan, and what we made last year."
+  description="Alandor Keep is a handmade model fortress 14' wide, about 6' deep and 3' tall. See the build so far, the plan, and what we made last year."
 >
   <PageHeader
     title="The Terrain"
-    intro="We're building a fortress that is 14' long and 4' wide."
+    intro="This is Alandor Keep, the fortress all four tables will defend. It's 14' wide, and we're building it by hand."
   />
 
   <section class="pb-16">
-    <div class="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-      <StoryMap name="esmelwatch" />
+    <div class="container-custom">
+      <figure>
+        <a href="/photos/alandor-keep-build.webp">
+          <img src="/photos/alandor-keep-build.webp" alt="The Alandor Keep model: a rocky pass on the left, a long brick wall with a hole blown through it, and a round two-level keep with a gate and a long curved ramp on the right" width="1344" height="756" class="photo" />
+        </a>
+        <figcaption class="mt-3 text-dnd-text-muted">
+          The build so far. The pink and white parts haven't been painted yet. The model is real, and the landscape around it was added to the photo.
+        </figcaption>
+      </figure>
+      <dl class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+        {size.map(([number, text]) => (
+          <div class="flex flex-col border-t-2 border-dnd-primary pt-4">
+            <dt class="order-last text-dnd-text-muted">{text}</dt>
+            <dd class="font-display text-5xl md:text-6xl text-dnd-primary mb-2">{number}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dnd-bg-secondary">
+    <div class="container-custom grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-center">
+      <figure>
+        <ScaleDrawing />
+        <figcaption class="mt-3 text-dnd-text-muted">Drawn to scale, on a standard 2'6" table.</figcaption>
+      </figure>
       <div>
-        <h2 class="mb-5">Building Esmelwatch</h2>
+        <h2 class="mb-5">How big is that?</h2>
         <div class="space-y-4 text-lg text-dnd-text-muted">
           <p>
-            The new fortress is modular and built at 1/45 scale, so a person stands a little under two inches tall.
+            It takes several tables pushed together to hold it. Standing beside it, the top of the keep is
+            close to eye level, and the mountains behind will be taller than you are.
           </p>
           <p>
-            Each table plays on its own part: the mountain pass, the outer wall, or one side of the keep. For
-            Act III, the inner levels open up and the fight moves inside.
+            Most D&D terrain is made at about 1/60 scale. This is 1/45, so each figure stands a little under two
+            inches tall. To them, the fortress is more than 600 feet across.
           </p>
-          <p>We'll post photos here as the pieces come together.</p>
+          <p>
+            It may be one of the largest models anyone has built for a D&D game. We haven't checked.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-custom">
+      <div class="grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-center">
+        <figure>
+          <a href="/photos/alandor-keep-gate.webp">
+            <img src="/photos/alandor-keep-gate.webp" alt="Close view of the main gate: a stone arch between brick towers, with a wide ramp marked in squares leading up to it" width="1672" height="941" loading="lazy" class="photo" />
+          </a>
+          <figcaption class="mt-3 text-dnd-text-muted">The main gate and its ramp, with the broken wall behind. The landscape was added to this photo too.</figcaption>
+        </figure>
+        <div>
+          <h2 class="mb-5">Where the fighting happens</h2>
+          <div class="space-y-4 text-lg text-dnd-text-muted">
+            <p>
+              The ramp is marked in squares because people will be fighting on it. So is the mountain pass. Every
+              part of the fortress is there to be climbed, held or lost.
+            </p>
+            <p>The gate sits between East Keep and West Keep, and two tables share the job of holding it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16 items-center mt-16">
+        <div class="lg:order-last">
+          <StoryMap name="alandor-keep" />
+        </div>
+        <div>
+          <h2 class="mb-5">Four sections, one fortress</h2>
+          <div class="space-y-4 text-lg text-dnd-text-muted">
+            <p>
+              The model comes apart into four sections. Each table plays on its own: the mountain pass, the outer
+              wall, or one side of the keep.
+            </p>
+            <p>
+              For Act III, the inner levels open up and the fight moves inside.
+            </p>
+            <p><a href="/theaters" class="link">See what each table defends</a></p>
+          </div>
         </div>
       </div>
     </div>
